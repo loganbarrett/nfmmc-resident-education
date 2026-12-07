@@ -1,0 +1,114 @@
+{
+  "title": "Research education: practice questions",
+  "intro": "Short questions on study design, the IRB and statistics, to check what you've read in this section.",
+  "questions": [
+    {
+      "id": "design-casecontrol",
+      "topic": "Study design",
+      "stem": "A resident finds 40 patients with a rare adverse drug reaction and 160 similar patients without it, then looks back at which medications each group had taken. What kind of study is this?",
+      "choices": ["Prospective cohort study", "Case-control study", "Cross-sectional study", "Randomized controlled trial", "Case series"],
+      "answer": 1,
+      "explanation": "Starting from the outcome (cases with the reaction, controls without) and looking back at exposures is a case-control design. It suits rare outcomes, and it gives an odds ratio.",
+      "source": "[Study designs](#/research/designs)"
+    },
+    {
+      "id": "measure-or",
+      "topic": "Study design",
+      "stem": "Which measure of association is the right one to report from a case-control study?",
+      "choices": ["Relative risk", "Odds ratio", "Incidence rate", "Number needed to treat", "Prevalence"],
+      "answer": 1,
+      "explanation": "Because the investigator chooses how many cases and controls to include, the true risk in each group can't be calculated. The odds ratio is the right measure.",
+      "source": "[Study designs](#/research/designs)"
+    },
+    {
+      "id": "confounding",
+      "topic": "Study design",
+      "stem": "A study finds that coffee drinkers have more lung cancer. Coffee drinkers in the study are also more likely to smoke. Smoking here is best described as:",
+      "choices": ["Selection bias", "A confounder", "Recall bias", "An effect modifier", "Random error"],
+      "answer": 1,
+      "explanation": "Smoking is linked to both the exposure (coffee) and the outcome (lung cancer) and is not on the causal path between them, so it confounds the association.",
+      "source": "[Study designs](#/research/designs)"
+    },
+    {
+      "id": "nnt",
+      "topic": "Statistics",
+      "stem": "In a trial, a stroke occurs in 8% of the control group and 6% of the treated group over 5 years. What is the number needed to treat to prevent one stroke over 5 years?",
+      "choices": ["2", "13", "25", "50", "75"],
+      "answer": 3,
+      "explanation": "Absolute risk reduction = 8% − 6% = 2% = 0.02. NNT = 1 ÷ 0.02 = 50. (The relative risk reduction is 25%, which sounds far more impressive.)",
+      "source": "[Statistics you will actually use](#/research/stats)"
+    },
+    {
+      "id": "sens",
+      "topic": "Statistics",
+      "stem": "A new test is positive in 90 of 100 people who have the disease and negative in 160 of 200 people who don't. What is its sensitivity?",
+      "choices": ["45%", "80%", "90%", "69%", "64%"],
+      "answer": 2,
+      "explanation": "Sensitivity = true positives ÷ everyone with the disease = 90 ÷ 100 = 90%. Specificity is 160 ÷ 200 = 80%.",
+      "source": "[Statistics you will actually use](#/research/stats)"
+    },
+    {
+      "id": "ppv-prev",
+      "topic": "Statistics",
+      "stem": "If the same test is used in a population where the disease is much more common, what happens?",
+      "choices": ["Sensitivity rises", "Specificity falls", "Positive predictive value rises", "Negative predictive value rises", "Nothing changes"],
+      "answer": 2,
+      "explanation": "Sensitivity and specificity belong to the test and don't change with prevalence. Predictive values do: higher prevalence raises the positive predictive value and lowers the negative predictive value.",
+      "source": "[Statistics you will actually use](#/research/stats)"
+    },
+    {
+      "id": "pvalue",
+      "topic": "Statistics",
+      "stem": "A study reports p = 0.03 for a difference in blood pressure between two groups. Which statement is correct?",
+      "choices": ["There is a 3% chance the treatment doesn't work", "There is a 97% chance the result is true", "If there were truly no difference, results at least this extreme would occur about 3% of the time", "The difference is large enough to matter clinically", "The study had 97% power"],
+      "answer": 2,
+      "explanation": "A p-value is the probability of data at least this extreme if the null hypothesis were true. It says nothing directly about the size or importance of the effect; look at the effect size and its confidence interval for that.",
+      "source": "[Statistics you will actually use](#/research/stats)"
+    },
+    {
+      "id": "ci",
+      "topic": "Statistics",
+      "stem": "A trial reports a relative risk of 0.85 with a 95% confidence interval of 0.70 to 1.04. What can you conclude?",
+      "choices": ["The treatment significantly reduced risk", "The treatment significantly increased risk", "The result is not statistically significant at the 0.05 level", "The study is invalid", "The NNT is 15"],
+      "answer": 2,
+      "explanation": "The interval for a ratio includes 1 (no effect), so the result is not significant at p < 0.05. The data are compatible with anything from a 30% reduction to a 4% increase.",
+      "source": "[Statistics you will actually use](#/research/stats)"
+    },
+    {
+      "id": "test-choice",
+      "topic": "Statistics",
+      "stem": "You want to compare the proportion of patients with controlled blood pressure (yes or no) between two clinics, with about 150 patients in each. Which test fits?",
+      "choices": ["Paired t-test", "Chi-square test", "ANOVA", "Pearson correlation", "Mann-Whitney U"],
+      "answer": 1,
+      "explanation": "Comparing proportions between two independent groups with reasonable counts calls for a chi-square test (Fisher's exact test if expected counts are small).",
+      "source": "[Statistics you will actually use](#/research/stats)"
+    },
+    {
+      "id": "irb-chart",
+      "topic": "IRB",
+      "stem": "A resident wants to review 200 charts of patients with diabetes from the past two years and present the results at a state meeting. What should happen first?",
+      "choices": ["Nothing; chart reviews never need IRB review", "Start collecting data and submit to the IRB before the meeting", "Submit to the IRB through the portal and wait for its decision before looking at any charts", "Get verbal permission from each patient", "Ask the medical records department to approve it"],
+      "answer": 2,
+      "explanation": "A chart review meant to produce generalizable knowledge uses identifiable health information and needs IRB review before any data is collected. The IRB decides the level of review and whether consent can be waived; you don't decide that yourself.",
+      "source": "[Research, QI and the IRB](#/research/irb)"
+    },
+    {
+      "id": "pico",
+      "topic": "Asking the question",
+      "stem": "In the question \"In adults with knee osteoarthritis, does a home exercise program, compared with usual care, reduce pain at 12 weeks?\", what is the C?",
+      "choices": ["Adults with knee osteoarthritis", "A home exercise program", "Usual care", "Pain at 12 weeks", "12 weeks"],
+      "answer": 2,
+      "explanation": "P = adults with knee osteoarthritis, I = the home exercise program, C = usual care, O = pain at 12 weeks.",
+      "source": "[Asking an answerable question](#/research/question)"
+    },
+    {
+      "id": "guideline",
+      "topic": "Publishing",
+      "stem": "You are writing up a quality improvement project for a journal. Which reporting guideline should you follow?",
+      "choices": ["CONSORT", "STROBE", "SQUIRE", "CARE", "PRISMA"],
+      "answer": 2,
+      "explanation": "SQUIRE is for quality improvement reports. CONSORT is for trials, STROBE for observational studies, CARE for case reports and PRISMA for systematic reviews.",
+      "source": "[Abstracts, posters and publishing](#/research/present)"
+    }
+  ]
+}

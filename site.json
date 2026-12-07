@@ -1,0 +1,128 @@
+{
+  "title": "Resident Education",
+  "portal_url": "",
+  "portal_note": "Opened from the portal, this site remembers the portal's address and shows a link back. Set portal_url here once the portal has a permanent web address.",
+  "sections": [
+    {
+      "id": "research",
+      "title": "Research education",
+      "blurb": "From a clinical question to a poster: study design, the IRB, statistics and getting your work presented.",
+      "pages": [
+        {
+          "id": "start",
+          "title": "Start here: your scholarly project",
+          "file": "content/research/start.md"
+        },
+        {
+          "id": "question",
+          "title": "Asking an answerable question",
+          "file": "content/research/question.md"
+        },
+        {
+          "id": "designs",
+          "title": "Study designs",
+          "file": "content/research/designs.md"
+        },
+        {
+          "id": "irb",
+          "title": "Research, QI and the IRB",
+          "file": "content/research/irb.md"
+        },
+        {
+          "id": "stats",
+          "title": "Statistics you will actually use",
+          "file": "content/research/stats.md"
+        },
+        {
+          "id": "present",
+          "title": "Abstracts, posters and publishing",
+          "file": "content/research/present.md"
+        }
+      ],
+      "quiz": "quizzes/research.json"
+    },
+    {
+      "id": "didactics",
+      "title": "Didactics hub",
+      "blurb": "The conference schedule, the core curriculum map, and how to give a noon talk or run journal club.",
+      "pages": [
+        {
+          "id": "schedule",
+          "title": "Conference schedule",
+          "file": "content/didactics/schedule.md",
+          "schedule": "content/didactics/schedule.json"
+        },
+        {
+          "id": "curriculum",
+          "title": "Core curriculum map",
+          "file": "content/didactics/curriculum.md"
+        },
+        {
+          "id": "giving-a-talk",
+          "title": "Giving a noon conference",
+          "file": "content/didactics/giving-a-talk.md"
+        },
+        {
+          "id": "journal-club",
+          "title": "Journal club",
+          "file": "content/didactics/journal-club.md"
+        }
+      ]
+    },
+    {
+      "id": "boards",
+      "title": "Board prep",
+      "blurb": "The ABFM In-Training Exam and certification exam, a study plan, and practice questions with explanations.",
+      "pages": [
+        {
+          "id": "exams",
+          "title": "The ITE and the certification exam",
+          "file": "content/boards/exams.md"
+        },
+        {
+          "id": "plan",
+          "title": "A study plan by year",
+          "file": "content/boards/plan.md"
+        },
+        {
+          "id": "high-yield",
+          "title": "High-yield screening table",
+          "file": "content/boards/high-yield.md"
+        }
+      ],
+      "quiz": "quizzes/boards.json"
+    },
+    {
+      "id": "program",
+      "title": "Program info",
+      "blurb": "Getting started, rotations, LECOM students, who to ask, and where things live.",
+      "pages": [
+        {
+          "id": "welcome",
+          "title": "Welcome and first-week checklist",
+          "file": "content/program/welcome.md"
+        },
+        {
+          "id": "rotations",
+          "title": "Rotations by year",
+          "file": "content/program/rotations.md"
+        },
+        {
+          "id": "students",
+          "title": "For LECOM students",
+          "file": "content/program/students.md"
+        },
+        {
+          "id": "contacts",
+          "title": "Who to ask",
+          "file": "content/program/contacts.md"
+        },
+        {
+          "id": "portal",
+          "title": "Using the portal",
+          "file": "content/program/portal.md"
+        }
+      ]
+    }
+  ]
+}

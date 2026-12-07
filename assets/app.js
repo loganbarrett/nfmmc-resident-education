@@ -1,0 +1,331 @@
+/* Resident Education: a static site. Pages are Markdown files listed in
+ * site.json; quizzes are JSON. Routes live in the URL hash:
+ *   #/                      home
+ *   #/<section>             section overview
+ *   #/<section>/<page>      a lesson page
+ *   #/<section>/quiz        practice questions
+ *   #/search?q=...          search
+ * Nothing is sent anywhere: read pages, checklists and quiz answers are kept
+ * in this browser's localStorage.
+ */
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = Markdown.esc;
+  const main = $('#main');
+  const nav = $('#nav');
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem('re:' + k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('re:' + k, JSON.stringify(v)); } catch { /* private mode */ } }
+  };
+  let site = null;
+  const cache = {};
+
+  async function fetchText(url) {
+    if (cache[url] !== undefined) return cache[url];
+    const r = await fetch(url, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`Could not load ${url} (${r.status})`);
+    return (cache[url] = await r.text());
+  }
+  async function fetchJSON(url) { return JSON.parse(await fetchText(url)); }
+
+  // ── Portal link: site.json's portal_url, or the address the portal passed
+  // when it opened this site (?portal=https://...), remembered in this browser.
+  function setupPortalLink() {
+    const params = new URLSearchParams(location.search);
+    const passed = params.get('portal');
+    if (passed && /^https?:\/\/[^\s"'<>]+$/i.test(passed)) {
+      store.set('portal', passed.replace(/\/+$/, ''));
+      params.delete('portal');
+      const qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+    const url = site.portal_url || store.get('portal', '');
+    const a = $('#portal-link');
+    if (url) { a.href = url; a.hidden = false; } else a.hidden = true;
+    return url;
+  }
+
+  function progress(section) {
+    const read = store.get('read', {});
+    const n = section.pages.filter(p => read[`${section.id}/${p.id}`]).length;
+    return { n, of: section.pages.length };
+  }
+
+  function renderNav(route) {
+    const [sec, page] = route;
+    nav.innerHTML = `<a class="nav-home${!sec ? ' active' : ''}" href="#/">Home</a>` + site.sections.map(s => {
+      const open = s.id === sec;
+      const p = progress(s);
+      const read = store.get('read', {});
+      return `<div class="nav-sec${open ? ' open' : ''}">
+        <a class="nav-sec-title${open && !page ? ' active' : ''}" href="#/${s.id}">${esc(s.title)} <span class="pill">${p.n}/${p.of}</span></a>
+        <ul>${s.pages.map(pg => `<li><a class="${open && page === pg.id ? 'active' : ''}" href="#/${s.id}/${pg.id}">${read[`${s.id}/${pg.id}`] ? '<span class="done" aria-label="read">✓</span>' : ''}${esc(pg.title)}</a></li>`).join('')}
+        ${s.quiz ? `<li><a class="quiz-link${open && page === 'quiz' ? ' active' : ''}" href="#/${s.id}/quiz">Practice questions</a></li>` : ''}</ul>
+      </div>`;
+    }).join('');
+  }
+
+  function home() {
+    document.title = 'Resident Education · NFMMC Family Medicine';
+    main.innerHTML = `
+      <section class="hero">
+        <h1>Resident Education</h1>
+        <p>Everything a family medicine resident or rotating student needs to learn here, in one place: research, conference, boards and the program itself. Faculty add to it as the year goes on.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#/program/welcome">New here? Start with week one</a>
+          <a class="btn ghost" href="#/research/start">Plan your scholarly project</a>
+        </div>
+      </section>
+      <div class="cards">${site.sections.map(s => {
+        const p = progress(s);
+        const pct = p.of ? Math.round(100 * p.n / p.of) : 0;
+        return `<a class="card sec-${s.id}" href="#/${s.id}">
+          <h2>${esc(s.title)}</h2>
+          <p>${esc(s.blurb)}</p>
+          <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${p.n} of ${p.of} pages read"><span style="width:${pct}%"></span></div>
+          <small>${p.n} of ${p.of} pages read${s.quiz ? ' · practice questions' : ''}</small>
+        </a>`;
+      }).join('')}</div>
+      <section class="upcoming" id="upcoming"></section>`;
+    upcoming($('#upcoming'), 3);
+  }
+
+  function section(s) {
+    document.title = `${s.title} · Resident Education`;
+    const read = store.get('read', {});
+    main.innerHTML = `<p class="crumbs"><a href="#/">Home</a></p>
+      <h1>${esc(s.title)}</h1><p class="lede">${esc(s.blurb)}</p>
+      <ol class="toc">${s.pages.map(pg => `<li><a href="#/${s.id}/${pg.id}">${esc(pg.title)}</a>${read[`${s.id}/${pg.id}`] ? ' <span class="done">✓ read</span>' : ''}</li>`).join('')}</ol>
+      ${s.quiz ? `<a class="btn" href="#/${s.id}/quiz">Practice questions</a>` : ''}`;
+  }
+
+  async function page(s, pg) {
+    document.title = `${pg.title} · Resident Education`;
+    main.innerHTML = '<p class="loading">Loading…</p>';
+    const md = await fetchText(pg.file);
+    const i = s.pages.indexOf(pg);
+    const prev = s.pages[i - 1], next = s.pages[i + 1];
+    const key = `${s.id}/${pg.id}`;
+    const read = store.get('read', {});
+    main.innerHTML = `<p class="crumbs"><a href="#/">Home</a> › <a href="#/${s.id}">${esc(s.title)}</a></p>
+      <article class="prose">${Markdown.render(md)}</article>
+      <div id="sched"></div>
+      <div class="page-foot">
+        <label class="mark"><input type="checkbox" id="mark-read"${read[key] ? ' checked' : ''}> I've read this page</label>
+        <div class="pager">
+          ${prev ? `<a href="#/${s.id}/${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}
+          ${next ? `<a href="#/${s.id}/${next.id}">${esc(next.title)} →</a>` : (s.quiz ? `<a href="#/${s.id}/quiz">Practice questions →</a>` : '<span></span>')}
+        </div>
+      </div>`;
+    $('#mark-read').addEventListener('change', e => {
+      const r = store.get('read', {}); if (e.target.checked) r[key] = new Date().toISOString(); else delete r[key];
+      store.set('read', r); renderNav([s.id, pg.id]);
+    });
+    const checks = store.get('checks', {});
+    main.querySelectorAll('input[data-check]').forEach(cb => {
+      const k = `${key}:${cb.dataset.check}`;
+      if (k in checks) cb.checked = checks[k];
+      cb.addEventListener('change', () => { const c = store.get('checks', {}); c[k] = cb.checked; store.set('checks', c); });
+    });
+    if (pg.schedule) await schedule($('#sched'), pg.schedule);
+    const portal = site.portal_url || store.get('portal', '');
+    main.querySelectorAll('a[href^="portal:"]').forEach(a => {
+      if (portal) { a.href = portal + a.getAttribute('href').slice(7); a.target = '_blank'; a.rel = 'noopener'; }
+      else { a.removeAttribute('href'); a.classList.add('portal-off'); a.title = 'Open this site from the portal to make portal links work'; }
+    });
+  }
+
+  // ── Conference schedule (content/didactics/schedule.json)
+  async function loadSchedule(file) {
+    const d = await fetchJSON(file);
+    return (d.sessions || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  }
+  function fmtDate(s) {
+    const d = new Date(String(s).slice(0, 10) + 'T12:00:00');
+    return isNaN(d) ? esc(String(s)) : d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  function sessionRows(list) {
+    return list.map(x => `<tr><td>${fmtDate(x.date)}${x.time ? `<br><small>${esc(x.time)}</small>` : ''}</td>
+      <td><strong>${esc(x.topic || '')}</strong>${x.series ? `<br><small>${esc(x.series)}</small>` : ''}</td>
+      <td>${esc(x.presenter || '')}</td>
+      <td>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">Slides / reading</a>` : ''}</td></tr>`).join('');
+  }
+  async function schedule(el, file) {
+    const all = await loadSchedule(file);
+    const today = new Date().toISOString().slice(0, 10);
+    const up = all.filter(x => String(x.date) >= today), past = all.filter(x => String(x.date) < today).reverse();
+    const table = list => `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Topic</th><th>Presenter</th><th></th></tr></thead><tbody>${sessionRows(list)}</tbody></table></div>`;
+    el.innerHTML = `<h2>Upcoming</h2>${up.length ? table(up) : '<p class="muted">Nothing scheduled yet.</p>'}
+      ${past.length ? `<details><summary>Past sessions (${past.length})</summary>${table(past)}</details>` : ''}`;
+  }
+  async function upcoming(el, n) {
+    const pg = site.sections.flatMap(s => s.pages).find(p => p.schedule);
+    if (!pg) return;
+    try {
+      const today = new Date().toISOString().slice(0, 10);
+      const up = (await loadSchedule(pg.schedule)).filter(x => String(x.date) >= today).slice(0, n);
+      el.innerHTML = `<h2>Coming up at conference</h2>${up.length ? `<div class="table-wrap"><table><tbody>${sessionRows(up)}</tbody></table></div>` : '<p class="muted">The program hasn\'t posted upcoming sessions yet.</p>'}
+        <p><a href="#/didactics/schedule">Full schedule →</a></p>`;
+    } catch { el.innerHTML = ''; }
+  }
+
+  // ── Practice questions
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  async function quiz(s) {
+    document.title = `Practice questions · ${s.title}`;
+    main.innerHTML = '<p class="loading">Loading…</p>';
+    const q = await fetchJSON(s.quiz);
+    const key = 'quiz:' + s.id;
+    const topics = [...new Set(q.questions.map(x => x.topic).filter(Boolean))].sort();
+    let state = { topic: '', order: [], i: 0, picked: null, score: 0, answered: 0 };
+    const hist = () => store.get(key, {});
+
+    function start(topic, missedOnly) {
+      const h = hist();
+      let list = q.questions.filter(x => !topic || x.topic === topic);
+      if (missedOnly) list = list.filter(x => h[x.id] === false);
+      state = { topic, order: shuffle(list).map(x => x.id), i: 0, picked: null, score: 0, answered: 0 };
+      draw();
+    }
+    function summary() {
+      const h = hist();
+      const done = q.questions.filter(x => x.id in h).length;
+      const right = q.questions.filter(x => h[x.id] === true).length;
+      const missed = q.questions.length - right - (q.questions.length - done);
+      return { done, right, missed };
+    }
+    function intro() {
+      const sm = summary();
+      main.innerHTML = `<p class="crumbs"><a href="#/">Home</a> › <a href="#/${s.id}">${esc(s.title)}</a></p>
+        <h1>${esc(q.title)}</h1>
+        ${q.intro ? `<div class="prose">${Markdown.render(q.intro)}</div>` : ''}
+        <p class="muted">${q.questions.length} questions. You've answered ${sm.done}; ${sm.right} right on your last try.</p>
+        <div class="quiz-start">
+          <label>Topic <select id="topic"><option value="">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select></label>
+          <button class="btn" id="go">Start</button>
+          ${sm.missed ? `<button class="btn ghost" id="missed">Retry the ${sm.missed} I missed</button>` : ''}
+          ${sm.done ? '<button class="btn link" id="reset">Clear my answers</button>' : ''}
+        </div>`;
+      $('#go').onclick = () => start($('#topic').value, false);
+      $('#missed') && ($('#missed').onclick = () => start('', true));
+      $('#reset') && ($('#reset').onclick = () => { if (confirm('Clear your saved answers for these questions?')) { store.set(key, {}); intro(); } });
+    }
+    function draw() {
+      if (state.i >= state.order.length) {
+        main.innerHTML = `<p class="crumbs"><a href="#/">Home</a> › <a href="#/${s.id}">${esc(s.title)}</a></p>
+          <h1>Done</h1><p class="big">${state.score} of ${state.answered} right.</p>
+          <button class="btn" id="again">Back to the question list</button>`;
+        $('#again').onclick = intro; return;
+      }
+      const item = q.questions.find(x => x.id === state.order[state.i]);
+      const answered = state.picked !== null;
+      main.innerHTML = `<p class="crumbs"><a href="#/">Home</a> › <a href="#/${s.id}">${esc(s.title)}</a> › <a href="#/${s.id}/quiz" id="quit">Practice questions</a></p>
+        <p class="muted">Question ${state.i + 1} of ${state.order.length}${item.topic ? ' · ' + esc(item.topic) : ''}</p>
+        <div class="q-stem prose">${Markdown.render(item.stem)}</div>
+        <ol class="choices" type="A">${item.choices.map((c, k) => {
+          let cls = '';
+          if (answered) cls = k === item.answer ? 'right' : (k === state.picked ? 'wrong' : 'dim');
+          return `<li><button class="choice ${cls}" data-k="${k}"${answered ? ' disabled' : ''}>${Markdown.render(c).replace(/^<p>|<\/p>$/g, '')}</button></li>`;
+        }).join('')}</ol>
+        ${answered ? `<div class="explain ${state.picked === item.answer ? 'ok' : 'no'}" role="status">
+            <strong>${state.picked === item.answer ? 'Correct.' : `Not quite. The answer is ${String.fromCharCode(65 + item.answer)}.`}</strong>
+            ${Markdown.render(item.explanation)}
+            ${item.source ? `<p class="source">Source: ${Markdown.render(item.source).replace(/^<p>|<\/p>$/g, '')}</p>` : ''}
+          </div>
+          <button class="btn" id="next">${state.i + 1 < state.order.length ? 'Next question' : 'See my score'}</button>` : ''}`;
+      $('#quit').onclick = e => { e.preventDefault(); intro(); };
+      main.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+        state.picked = +b.dataset.k; state.answered++;
+        const ok = state.picked === item.answer; if (ok) state.score++;
+        const h = hist(); h[item.id] = ok; store.set(key, h);
+        draw();
+        $('.explain')?.focus?.();
+      });
+      $('#next') && ($('#next').onclick = () => { state.i++; state.picked = null; draw(); window.scrollTo(0, 0); });
+    }
+    intro();
+  }
+
+  // ── Search over every page and question
+  let index = null;
+  async function buildIndex() {
+    if (index) return index;
+    const items = [];
+    for (const s of site.sections) {
+      for (const pg of s.pages) {
+        try { items.push({ href: `#/${s.id}/${pg.id}`, title: pg.title, where: s.title, text: (await fetchText(pg.file)).replace(/[#>*`|_\[\]()-]/g, ' ') }); } catch { /* skip */ }
+      }
+      if (s.quiz) {
+        try { (await fetchJSON(s.quiz)).questions.forEach(x => items.push({ href: `#/${s.id}/quiz`, title: x.stem.split('\n')[0].slice(0, 110), where: `${s.title} · practice question`, text: [x.stem, ...x.choices, x.explanation, x.topic || ''].join(' ') })); } catch { /* skip */ }
+      }
+    }
+    return (index = items);
+  }
+  async function search(q) {
+    document.title = 'Search · Resident Education';
+    $('#q').value = q;
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) { main.innerHTML = '<h1>Search</h1><p class="muted">Type in the search box above.</p>'; return; }
+    main.innerHTML = '<p class="loading">Searching…</p>';
+    const hits = (await buildIndex()).map(it => {
+      const t = (it.title + ' ' + it.text).toLowerCase();
+      if (!words.every(w => t.includes(w))) return null;
+      const score = words.reduce((n, w) => n + (it.title.toLowerCase().includes(w) ? 5 : 0) + t.split(w).length - 1, 0);
+      const at = it.text.toLowerCase().indexOf(words[0]);
+      const snip = it.text.slice(Math.max(0, at - 70), at + 130).replace(/\s+/g, ' ').trim();
+      return { ...it, score, snip };
+    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 40);
+    main.innerHTML = `<h1>Search: ${esc(q)}</h1>${hits.length ? `<ul class="hits">${hits.map(h => `<li><a href="${h.href}">${esc(h.title)}</a><small>${esc(h.where)}</small><p>…${esc(h.snip)}…</p></li>`).join('')}</ul>` : '<p class="muted">Nothing found.</p>'}`;
+  }
+
+  // ── Router
+  async function route() {
+    const h = location.hash.replace(/^#\/?/, '');
+    const [path, qs] = h.split('?');
+    const parts = path.split('/').filter(Boolean);
+    document.body.classList.remove('nav-open');
+    $('.menu-btn').setAttribute('aria-expanded', 'false');
+    try {
+      if (parts[0] === 'search') { renderNav([]); await search(new URLSearchParams(qs).get('q') || ''); }
+      else {
+        $('#q').value = '';
+        const s = site.sections.find(x => x.id === parts[0]);
+        renderNav(s ? [s.id, parts[1]] : []);
+        if (!s) home();
+        else if (!parts[1]) section(s);
+        else if (parts[1] === 'quiz' && s.quiz) await quiz(s);
+        else {
+          const pg = s.pages.find(p => p.id === parts[1]);
+          if (pg) await page(s, pg); else section(s);
+        }
+      }
+    } catch (e) {
+      main.innerHTML = `<h1>Something went wrong</h1><p>${esc(e.message)}</p><p><a href="#/">Back to the start</a></p>`;
+    }
+    const anchor = qs && new URLSearchParams(qs).get('at');
+    if (anchor && document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView();
+    else window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  }
+
+  async function boot() {
+    try { site = await fetchJSON('site.json'); }
+    catch (e) { main.innerHTML = `<h1>The site could not load</h1><p>${esc(e.message)}. If you opened index.html straight from disk, serve the folder instead (see README).</p>`; return; }
+    setupPortalLink();
+    let t;
+    $('#q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { location.hash = '#/search?q=' + encodeURIComponent(e.target.value); }, 250); });
+    $('.menu-btn').addEventListener('click', () => {
+      const open = document.body.classList.toggle('nav-open');
+      $('.menu-btn').setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', e => {
+      if (document.body.classList.contains('nav-open') && !e.target.closest('#nav, .menu-btn')) {
+        document.body.classList.remove('nav-open'); $('.menu-btn').setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('nav-open'); });
+    window.addEventListener('hashchange', route);
+    route();
+  }
+  boot();
+})();

@@ -1,0 +1,141 @@
+{
+  "title": "Board prep: practice questions",
+  "intro": "Board-style questions on common family medicine topics, each with an explanation and its source. Answers reflect US guidelines as of late 2026.\n\n> **Note:** Faculty review each question before it is added. To suggest one, see the README in this site's GitHub repository.",
+  "questions": [
+    {
+      "id": "crc-start",
+      "topic": "Preventive care",
+      "stem": "A 46-year-old man with no family history of colorectal cancer and no symptoms asks whether he needs colon cancer screening. What is the best advice?",
+      "choices": ["Screening is not recommended until age 50", "Begin screening now", "Screen only if a fecal occult blood test is positive", "Screening is recommended only for those with a first-degree relative with colorectal cancer", "Begin screening at age 55"],
+      "answer": 1,
+      "explanation": "The USPSTF recommends colorectal cancer screening for all adults 45 to 49 (grade B) and 50 to 75 (grade A). Several tests are acceptable, including colonoscopy every 10 years or a yearly FIT.",
+      "source": "USPSTF, Colorectal Cancer: Screening (2021)"
+    },
+    {
+      "id": "aaa",
+      "topic": "Preventive care",
+      "stem": "A 68-year-old man who smoked for 25 years and quit 10 years ago comes for a wellness visit. Which one-time screening test is recommended for him?",
+      "choices": ["Carotid artery ultrasound", "Abdominal aortic ultrasound", "Coronary artery calcium score", "Ankle-brachial index", "Echocardiogram"],
+      "answer": 1,
+      "explanation": "Men 65 to 75 who have ever smoked should have a one-time abdominal ultrasound to screen for abdominal aortic aneurysm (grade B). He might also qualify for lung cancer screening, but that is a yearly low-dose CT, not a one-time test.",
+      "source": "USPSTF, Abdominal Aortic Aneurysm: Screening (2019)"
+    },
+    {
+      "id": "lung-ldct",
+      "topic": "Preventive care",
+      "stem": "Which patient meets USPSTF criteria for annual lung cancer screening with low-dose CT?",
+      "choices": ["A 45-year-old who smokes 1 pack a day and has for 25 years", "A 60-year-old with a 30 pack-year history who quit 20 years ago", "A 72-year-old with a 25 pack-year history who quit 8 years ago", "An 82-year-old with a 40 pack-year history who smokes now", "A 55-year-old who has never smoked but has a family history of lung cancer"],
+      "answer": 2,
+      "explanation": "The USPSTF recommends yearly low-dose CT for adults 50 to 80 with at least a 20 pack-year history who currently smoke or quit within the past 15 years (grade B). The 45-year-old is too young, the 60-year-old quit more than 15 years ago, and the 82-year-old is over 80.",
+      "source": "USPSTF, Lung Cancer: Screening (2021)"
+    },
+    {
+      "id": "htn-stage",
+      "topic": "Cardiovascular",
+      "stem": "A 52-year-old woman has an average blood pressure of 134/84 mm Hg on several properly measured readings, confirmed with home monitoring. Using the 2017 ACC/AHA guideline, how is her blood pressure classified?",
+      "choices": ["Normal", "Elevated", "Stage 1 hypertension", "Stage 2 hypertension", "Hypertensive urgency"],
+      "answer": 2,
+      "explanation": "In the 2017 ACC/AHA guideline: normal is under 120/80; elevated is 120 to 129 systolic with diastolic under 80; stage 1 is 130 to 139 systolic or 80 to 89 diastolic; stage 2 is 140 or more systolic or 90 or more diastolic.",
+      "source": "2017 ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults"
+    },
+    {
+      "id": "statin-primary",
+      "topic": "Cardiovascular",
+      "stem": "A 58-year-old man with hypertension and no known cardiovascular disease has a 10-year ASCVD risk of 12%. According to the USPSTF, what should you do?",
+      "choices": ["No statin; recheck risk in 5 years", "Offer a statin for primary prevention", "Start aspirin 81 mg daily instead of a statin", "Order a coronary angiogram", "Offer a statin only if LDL is over 190 mg/dL"],
+      "answer": 1,
+      "explanation": "The USPSTF recommends a statin for adults 40 to 75 with one or more CVD risk factors (dyslipidemia, diabetes, hypertension or smoking) and a 10-year risk of 10% or more (grade B). Aspirin for primary prevention is no longer routinely recommended at this age.",
+      "source": "USPSTF, Statin Use for the Primary Prevention of Cardiovascular Disease in Adults (2022)"
+    },
+    {
+      "id": "dm-a1c",
+      "topic": "Endocrine",
+      "stem": "An asymptomatic 50-year-old has a hemoglobin A1c of 6.7%, and a repeat test a week later is 6.8%. What is the diagnosis?",
+      "choices": ["Normal glucose tolerance", "Prediabetes", "Type 2 diabetes", "Type 1 diabetes", "More testing is needed with an oral glucose tolerance test"],
+      "answer": 2,
+      "explanation": "An A1c of 6.5% or higher on two tests (or with another abnormal test) confirms diabetes. Prediabetes is 5.7% to 6.4%. A confirming OGTT is not needed.",
+      "source": "American Diabetes Association, Standards of Care in Diabetes: Diagnosis and Classification"
+    },
+    {
+      "id": "subclinical-hypo",
+      "topic": "Endocrine",
+      "stem": "A 40-year-old woman has a TSH of 7.2 mIU/L (reference 0.4 to 4.0) and a normal free T4. She has no symptoms. What is the most likely diagnosis?",
+      "choices": ["Overt primary hypothyroidism", "Subclinical hypothyroidism", "Central (secondary) hypothyroidism", "Subclinical hyperthyroidism", "Sick euthyroid syndrome"],
+      "answer": 1,
+      "explanation": "A raised TSH with a normal free T4 is subclinical hypothyroidism. Overt hypothyroidism has a low free T4. Central hypothyroidism has a low or inappropriately normal TSH with a low free T4. Repeat the TSH in a few weeks before deciding on treatment; many people with a TSH under 10 do not need it.",
+      "source": "American Family Physician reviews of subclinical thyroid disease; ATA guidance"
+    },
+    {
+      "id": "strep",
+      "topic": "Infectious disease",
+      "stem": "A 16-year-old with no drug allergies has fever, tender anterior cervical nodes, tonsillar exudate and no cough. A rapid strep test is positive. What is the first-line treatment?",
+      "choices": ["Azithromycin for 5 days", "Penicillin V or amoxicillin for 10 days", "Cephalexin for 5 days", "Clindamycin for 10 days", "No antibiotics; symptomatic care only"],
+      "answer": 1,
+      "explanation": "Penicillin V or amoxicillin for 10 days is first-line for group A strep pharyngitis (a single IM dose of benzathine penicillin G is an alternative). Macrolides and clindamycin are for penicillin allergy, and there is resistance to macrolides.",
+      "source": "IDSA, Clinical Practice Guideline for Group A Streptococcal Pharyngitis (2012)"
+    },
+    {
+      "id": "aom",
+      "topic": "Children",
+      "stem": "A healthy 3-year-old with no antibiotics in the past 30 days has 2 days of ear pain, a temperature of 39.4 °C (103 °F) and a bulging, red tympanic membrane. What is the best first-line treatment?",
+      "choices": ["Amoxicillin 40 mg/kg/day", "High-dose amoxicillin, 80 to 90 mg/kg/day", "Azithromycin", "Ciprofloxacin ear drops", "Watchful waiting for 72 hours"],
+      "answer": 1,
+      "explanation": "With severe symptoms (temperature of 39 °C or higher, or moderate to severe pain), antibiotics are recommended. High-dose amoxicillin, 80 to 90 mg/kg/day in two doses, is first-line unless amoxicillin was given in the past 30 days or there is conjunctivitis, when amoxicillin-clavulanate is used.",
+      "source": "AAP, The Diagnosis and Management of Acute Otitis Media (2013)"
+    },
+    {
+      "id": "uti",
+      "topic": "Infectious disease",
+      "stem": "A healthy, non-pregnant 28-year-old woman has 2 days of dysuria and urinary frequency, with no fever, flank pain or vaginal discharge. Local resistance rates are typical. Which is a recommended first-line treatment?",
+      "choices": ["Ciprofloxacin for 7 days", "Nitrofurantoin for 5 days", "Amoxicillin for 3 days", "Ceftriaxone, one IM dose", "Cephalexin for 14 days"],
+      "answer": 1,
+      "explanation": "For uncomplicated cystitis, first-line options are nitrofurantoin monohydrate/macrocrystals 100 mg twice a day for 5 days, trimethoprim-sulfamethoxazole for 3 days (if local resistance is under 20%), or fosfomycin as one dose. Fluoroquinolones are kept for other uses because of their harms.",
+      "source": "IDSA/ESCMID, Uncomplicated Cystitis and Pyelonephritis in Women (2010)"
+    },
+    {
+      "id": "ottawa-ankle",
+      "topic": "Musculoskeletal",
+      "stem": "A 30-year-old rolled her ankle playing basketball. She walked four steps unaided in the office. There is swelling over the lateral ankle but no tenderness at the posterior edge or tip of either malleolus, the navicular or the base of the fifth metatarsal. What is the next step?",
+      "choices": ["Ankle x-rays, three views", "MRI of the ankle", "Foot x-rays", "No imaging; treat as an ankle sprain", "CT of the ankle"],
+      "answer": 3,
+      "explanation": "By the Ottawa ankle and foot rules, x-rays are needed only for bony tenderness at the posterior edge or tip of either malleolus (distal 6 cm), the navicular or the base of the fifth metatarsal, or inability to bear weight for four steps both right after the injury and in the office. She has none, so imaging is not needed.",
+      "source": "Stiell IG et al., Ottawa ankle rules, JAMA 1993"
+    },
+    {
+      "id": "hyperk",
+      "topic": "Renal and electrolytes",
+      "stem": "A patient with chronic kidney disease has a potassium of 7.1 mEq/L and peaked T waves on the ECG. What should be given first?",
+      "choices": ["Sodium polystyrene sulfonate", "IV calcium gluconate", "Furosemide", "Insulin with dextrose", "Hemodialysis"],
+      "answer": 1,
+      "explanation": "With ECG changes, IV calcium is given first to stabilize the heart muscle membrane. It does not lower potassium. Then shift potassium into cells (insulin with glucose, nebulized albuterol) and remove it from the body (binders, diuretics, dialysis).",
+      "source": "Standard emergency management of hyperkalemia; see AFP review of hyperkalemia"
+    },
+    {
+      "id": "folate",
+      "topic": "Women's health",
+      "stem": "A 27-year-old woman with no history of a pregnancy affected by a neural tube defect is planning pregnancy. How much folic acid should she take daily?",
+      "choices": ["0.1 mg", "0.4 to 0.8 mg", "4 mg", "10 mg", "None until pregnancy is confirmed"],
+      "answer": 1,
+      "explanation": "The USPSTF recommends 0.4 to 0.8 mg (400 to 800 µg) of folic acid daily for anyone planning or capable of pregnancy (grade A), started at least a month before conception. Higher doses, such as 4 mg, are for those with a previous affected pregnancy.",
+      "source": "USPSTF, Folic Acid Supplementation to Prevent Neural Tube Defects (2023)"
+    },
+    {
+      "id": "cervical-25",
+      "topic": "Women's health",
+      "stem": "A healthy 25-year-old woman had normal cervical cytology 3 years ago. What is recommended now?",
+      "choices": ["No more screening until age 30", "Cervical cytology now", "HPV testing alone now", "Cytology every year", "Colposcopy"],
+      "answer": 1,
+      "explanation": "For ages 21 to 29, the USPSTF recommends cervical cytology every 3 years (grade A). Testing for HPV alone is recommended from age 30.",
+      "source": "USPSTF, Cervical Cancer: Screening (2018)"
+    },
+    {
+      "id": "breast-start",
+      "topic": "Women's health",
+      "stem": "A 42-year-old woman at average risk asks when to start screening mammograms. What does the USPSTF recommend?",
+      "choices": ["Start at 50, every 2 years", "Start at 40, every 2 years", "Start at 40, every year with an MRI", "Start at 45, every year", "Only if she has a family history"],
+      "answer": 1,
+      "explanation": "In 2024 the USPSTF lowered the starting age: women 40 to 74 should have a mammogram every 2 years (grade B).",
+      "source": "USPSTF, Breast Cancer: Screening (2024)"
+    }
+  ]
+}
