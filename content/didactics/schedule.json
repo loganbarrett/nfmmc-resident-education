@@ -1,9 +1,4 @@
 {
-  "note": "Example sessions showing the format. Replace with the real schedule. Dates are YYYY-MM-DD; time, series and link are optional.",
-  "sessions": [
-    { "date": "2026-12-09", "time": "12:00–1:00", "topic": "Example: Hypertension update", "series": "Core curriculum · Cardiovascular", "presenter": "Faculty (to be named)" },
-    { "date": "2026-12-16", "time": "12:00–1:00", "topic": "Example: Journal club", "series": "Evidence-based medicine", "presenter": "PGY-2 resident" },
-    { "date": "2027-01-06", "time": "12:00–1:00", "topic": "Example: Board review: preventive care", "series": "Board review", "presenter": "Faculty (to be named)" },
-    { "date": "2027-01-13", "time": "12:00–1:00", "topic": "Example: Research in progress", "series": "Scholarly activity", "presenter": "PGY-3 residents" }
-  ]
+  "note": "Add each session as { \"date\": \"YYYY-MM-DD\", \"topic\": \"...\", \"presenter\": \"...\" }, with optional \"time\", \"series\" and \"link\". The home page shows the next three once there are any.",
+  "sessions": []
 }

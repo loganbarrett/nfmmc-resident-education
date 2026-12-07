@@ -216,7 +216,7 @@
     const today = new Date().toISOString().slice(0, 10);
     const up = all.filter(x => String(x.date) >= today), past = all.filter(x => String(x.date) < today).reverse();
     const table = list => `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Topic</th><th>Presenter</th><th></th></tr></thead><tbody>${sessionRows(list)}</tbody></table></div>`;
-    el.innerHTML = `<h2>Upcoming</h2>${up.length ? table(up) : '<p class="muted">Nothing scheduled yet.</p>'}
+    el.innerHTML = `<h2>Upcoming</h2>${up.length ? table(up) : '<p class="muted">No sessions have been posted yet.</p>'}
       ${past.length ? `<details><summary>Past sessions (${past.length})</summary>${table(past)}</details>` : ''}`;
   }
   async function upcoming(el, n) {
@@ -225,7 +225,8 @@
     try {
       const today = new Date().toISOString().slice(0, 10);
       const up = (await loadSchedule(pg.schedule)).filter(x => String(x.date) >= today).slice(0, n);
-      el.innerHTML = `<h2>Coming up at conference</h2>${up.length ? `<div class="table-wrap"><table><tbody>${sessionRows(up)}</tbody></table></div>` : '<p class="muted">The program hasn\'t posted upcoming sessions yet.</p>'}
+      if (!up.length) { el.innerHTML = ''; return; }   // nothing posted yet: no box
+      el.innerHTML = `<h2>Coming up at conference</h2><div class="table-wrap"><table><tbody>${sessionRows(up)}</tbody></table></div>
         <p><a href="#/didactics/schedule">Full schedule →</a></p>`;
     } catch { el.innerHTML = ''; }
   }
