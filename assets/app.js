@@ -55,14 +55,21 @@
   const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const shortDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   const longDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  function nextSession(s) { const t = todayISO(); return s.pages.find(p => p.date && p.date >= t) || null; }
+  // A session opens on its date and is due the day before the next one (the last: 13 days later).
+  const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  function dueDate(s, pg) {
+    const dated = s.pages.filter(p => p.date), i = dated.indexOf(pg);
+    return dated[i + 1] ? addDays(dated[i + 1].date, -1) : addDays(pg.date, 13);
+  }
+  function openSession(s) { const t = todayISO(); return s.pages.find(p => p.date && p.date <= t && t <= dueDate(s, p)) || null; }
+  function nextSession(s) { const t = todayISO(); return s.pages.find(p => p.date && p.date > t) || null; }
   function sessionStatus(s, pg) {
     if (!pg.date) return '';
-    const nx = nextSession(s);
-    if (nx && nx.id === pg.id) return pg.date === todayISO() ? 'today' : 'next';
-    return pg.date < todayISO() ? 'past' : 'upcoming';
+    const t = todayISO();
+    if (pg.date > t) return 'upcoming';
+    return t <= dueDate(s, pg) ? 'open' : 'closed';
   }
-  const STATUS_LABEL = { today: 'Today', next: 'Next session', past: 'Done', upcoming: 'Upcoming' };
+  const STATUS_LABEL = { open: 'Open now', closed: 'Closed', upcoming: 'Upcoming' };
   function ics(s) {
     const esc2 = t => String(t).replace(/[\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
     const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
@@ -72,7 +79,7 @@
       const next = new Date(p.date + 'T12:00:00'); next.setDate(next.getDate() + 1);
       const d2 = `${next.getFullYear()}${String(next.getMonth() + 1).padStart(2, '0')}${String(next.getDate()).padStart(2, '0')}`;
       return ['BEGIN:VEVENT', `UID:${s.id}-${p.id}-${d}@resident-education`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${d2}`,
-        `SUMMARY:${esc2(`${s.title} ${p.n ? '#' + p.n + ': ' : ''}${p.title}`)}`, `DESCRIPTION:${esc2((s.time ? s.time + '. ' : '') + 'Prep and plan: ' + base + '#/' + s.id + '/' + p.id)}`, 'END:VEVENT'].join('\r\n');
+        `SUMMARY:${esc2(`${s.title} ${p.n ? '#' + p.n : ''} opens: ${p.title}`)}`, `DESCRIPTION:${esc2('Online session, about ' + (p.minutes || 60) + ' minutes. Complete by ' + longDate(dueDate(s, p)) + '. ' + base + '#/' + s.id + '/' + p.id)}`, 'END:VEVENT'].join('\r\n');
     });
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Resident Education//EN', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
   }
@@ -91,7 +98,7 @@
       const read = store.get('read', {});
       return `<div class="nav-sec${open ? ' open' : ''}">
         <a class="nav-sec-title${open && !page ? ' active' : ''}" href="#/${s.id}">${esc(s.title)} <span class="pill">${p.n}/${p.of}</span></a>
-        <ul>${s.pages.map(pg => `<li><a class="${open && page === pg.id ? 'active' : ''}" href="#/${s.id}/${pg.id}">${read[`${s.id}/${pg.id}`] ? '<span class="done" aria-label="read">✓</span>' : ''}${pg.date ? `<span class="nav-date${['next', 'today'].includes(sessionStatus(s, pg)) ? ' is-next' : ''}">${shortDate(pg.date)}</span>` : ''}${esc(pg.title)}</a></li>`).join('')}
+        <ul>${s.pages.map(pg => `<li><a class="${open && page === pg.id ? 'active' : ''}" href="#/${s.id}/${pg.id}">${read[`${s.id}/${pg.id}`] ? '<span class="done" aria-label="read">✓</span>' : ''}${pg.date ? `<span class="nav-date${sessionStatus(s, pg) === 'open' ? ' is-next' : ''}">${shortDate(pg.date)}</span>` : ''}${esc(pg.title)}</a></li>`).join('')}
         ${s.quiz ? `<li><a class="quiz-link${open && page === 'quiz' ? ' active' : ''}" href="#/${s.id}/quiz">Practice questions</a></li>` : ''}</ul>
       </div>`;
     }).join('');
@@ -109,12 +116,13 @@
         </div>
       </section>
       ${site.sections.filter(s => s.pages.some(p => p.date)).map(s => {
-        const nx = nextSession(s);
-        return nx ? `<a class="next-up" href="#/${s.id}/${nx.id}">
-          <span class="next-label">${nx.date === todayISO() ? 'Today' : 'Next session'} · ${esc(s.title)}</span>
-          <strong>${nx.n ? `${nx.n}. ` : ''}${esc(nx.title)}</strong>
-          <span>${longDate(nx.date)}${s.time ? ', ' + esc(s.time) : ''}${nx.track ? ` · ${esc(nx.track)}` : ''}</span>
-          <span class="next-cta">See what to do before →</span></a>` : '';
+        const op = openSession(s), nx = nextSession(s);
+        return (op ? `<a class="next-up" href="#/${s.id}/${op.id}">
+          <span class="next-label">Open now · ${esc(s.title)}</span>
+          <strong>${op.n ? `${op.n}. ` : ''}${esc(op.title)}</strong>
+          <span>Complete by ${longDate(dueDate(s, op))}${op.minutes ? ` · about ${op.minutes} minutes` : ''}</span>
+          <span class="next-cta">Start this session →</span></a>` : '') +
+          (nx ? `<p class="next-small">Next session opens ${longDate(nx.date)}: <a href="#/${s.id}/${nx.id}">${nx.n ? `${nx.n}. ` : ''}${esc(nx.title)}</a></p>` : '');
       }).join('')}
       <div class="cards">${site.sections.map(s => {
         const p = progress(s);
@@ -138,8 +146,8 @@
       main.innerHTML = `<p class="crumbs"><a href="#/">Home</a></p><div class="prose">${intro}</div>
         <div class="series-tools"><button class="btn ghost" id="ics">Add all sessions to my calendar</button>
           <span class="muted">${esc(s.day ? s.day + 's' : '')}${s.time ? ', ' + esc(s.time) : ''}${s.day || s.time ? ', every other week' : ''}</span></div>
-        <div class="table-wrap"><table class="sessions"><thead><tr><th>#</th><th>Date</th><th>Session</th><th>Track</th><th></th></tr></thead><tbody>
-        ${s.pages.map(pg => { const st = sessionStatus(s, pg); return `<tr class="st-${st}"><td>${pg.n || ''}</td><td>${pg.date ? shortDate(pg.date) : ''}</td>
+        <div class="table-wrap"><table class="sessions"><thead><tr><th>#</th><th>Opens</th><th>Due</th><th>Session</th><th>Track</th><th></th></tr></thead><tbody>
+        ${s.pages.map(pg => { const st = sessionStatus(s, pg); return `<tr class="st-${st}"><td>${pg.n || ''}</td><td>${pg.date ? shortDate(pg.date) : ''}</td><td>${pg.date ? shortDate(dueDate(s, pg)) : ''}</td>
           <td><a href="#/${s.id}/${pg.id}">${esc(pg.title)}</a></td><td><small>${esc(pg.track || '')}</small></td>
           <td>${st ? `<span class="badge b-${st}">${STATUS_LABEL[st]}</span>` : ''}${read[`${s.id}/${pg.id}`] ? ' <span class="done">✓</span>' : ''}</td></tr>`; }).join('')}
         </tbody></table></div>`;
@@ -152,19 +160,35 @@
       ${s.quiz ? `<a class="btn" href="#/${s.id}/quiz">Practice questions</a>` : ''}`;
   }
 
+  function submitCard(s, pg) {
+    const due = pg.date ? longDate(dueDate(s, pg)) : '';
+    const body = pg.form
+      ? `<p>Sign in with your <strong>NFMMC Microsoft account</strong>. Your answers and your task go to the series lead, and count as your attendance for this session.</p>
+         <p><a class="btn" href="${esc(pg.form)}" target="_blank" rel="noopener">Open the check-in form ↗</a></p>`
+      : `<p>The check-in form for this session will be linked here. It's a Microsoft Form: you sign in with your NFMMC account, and it counts as your attendance.</p>`;
+    return `<section class="submit-card"><h3 id="check-in">Your check-in form${due ? ` · due ${due}` : ''}</h3>${body}</section>`;
+  }
+
   async function page(s, pg) {
     document.title = `${pg.title} · Resident Education`;
     main.innerHTML = '<p class="loading">Loading…</p>';
-    const md = await fetchText(pg.file);
+    let md = await fetchText(pg.file);
+    if (pg.lesson && md.includes('{{lesson}}')) {
+      const lesson = (await fetchText(pg.lesson))
+        .replace(/^# .*\n/, '')                      // its own title
+        .replace(/\n## Go deeper[\s\S]*$/, '\n')     // its links out
+        .replace(/^(#{2,3}) /gm, '#$1 ');             // one level down inside the session
+      md = md.replace('{{lesson}}', lesson);
+    }
     const i = s.pages.indexOf(pg);
     const prev = s.pages[i - 1], next = s.pages[i + 1];
     const key = `${s.id}/${pg.id}`;
     const read = store.get('read', {});
     main.innerHTML = `<p class="crumbs"><a href="#/">Home</a> › <a href="#/${s.id}">${esc(s.title)}</a></p>
-      <article class="prose">${Markdown.render(md)}</article>
+      <article class="prose">${Markdown.render(md).replace('<p>{{submit}}</p>', submitCard(s, pg))}</article>
       <div id="sched"></div>
       <div class="page-foot">
-        <label class="mark"><input type="checkbox" id="mark-read"${read[key] ? ' checked' : ''}> I've read this page</label>
+        <label class="mark"><input type="checkbox" id="mark-read"${read[key] ? ' checked' : ''}> ${pg.date ? "I've finished this session" : "I've read this page"}</label>
         <div class="pager">
           ${prev ? `<a href="#/${s.id}/${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}
           ${next ? `<a href="#/${s.id}/${next.id}">${esc(next.title)} →</a>` : (s.quiz ? `<a href="#/${s.id}/quiz">Practice questions →</a>` : '<span></span>')}
@@ -174,7 +198,7 @@
       const st = sessionStatus(s, pg);
       const meta = document.createElement('p');
       meta.className = 'session-meta';
-      meta.innerHTML = `${pg.n ? `Session ${pg.n} · ` : ''}${longDate(pg.date)}${s.time ? ', ' + esc(s.time) : ''} <span class="badge b-${st}">${STATUS_LABEL[st]}</span>`;
+      meta.innerHTML = `${pg.n ? `Session ${pg.n} · ` : ''}Opens ${longDate(pg.date)} · complete by ${longDate(dueDate(s, pg))}${pg.minutes ? ` · about ${pg.minutes} minutes` : ''} <span class="badge b-${st}">${STATUS_LABEL[st]}</span>`;
       const h1 = main.querySelector('.prose h1');
       if (h1) h1.after(meta);
     }

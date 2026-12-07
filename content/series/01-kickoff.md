@@ -2,24 +2,44 @@
 
 **Track:** Research · Career
 
-## By the end you will be able to
+This first session sets up your year. You'll see how the series works, choose a starting idea for your scholarly project, and write down the career questions you want answered by May.
 
-- Describe how the series runs and what you'll have done by May.
-- Name one research idea and one career question you want answered this year.
+## What you'll be able to do
+
+- Explain how the online series works and what you'll have built by May.
+- Name one research idea and one career question for this year.
 - Find your project, training and portfolio in the portal.
 
-## Before the session
+## 1. Learn (about 20 minutes)
 
-- Skim [Start here: your scholarly project](#/research/start).
-- Write down: one thing in clinic that annoys you or puzzles you, and one question about life after residency.
+{{lesson}}
 
-## In the session
+## 2. Apply (about 20 minutes)
 
-1. How the year runs: the three tracks and the May showcase.
-2. Quick round: everyone shares their clinic puzzle. We note which ones could become projects.
-3. The research timeline from PGY-1 to PGY-3, and where each of you is on it.
-4. A tour of the portal: My Research, My Scholarly Portfolio, My CV, training dates.
+### Find your clinic puzzle
 
-## Your one task
+Think back over your last two weeks of clinic or wards. Write down three things that annoyed you, surprised you, or made you think "I wonder whether...". Good puzzles are small and local:
 
-Check your CITI and HIPAA training dates are in the portal and current. If not, start the course this week.
+- "Many of our patients with diabetes never get their eye exam. Why?"
+- "Do patients understand the discharge instructions we give them?"
+- "How often do we restart a medication the specialist stopped?"
+
+For each, ask: could I find the answer with data we already have, or a short survey, in the time I have left in residency?
+
+> **Sample answer:** *Puzzle:* "Patients on long-term opioids at our clinic often seem to be missing a recent urine drug screen and controlled-substance agreement." *Why it works:* it's common, it's measurable from the chart, and it could become a QI project (improving the rate) or a chart review (describing who's missing them and why). *First step:* ask the clinic manager whether a report of these patients already exists.
+
+### Your career question
+
+Write one question about life after residency you want answered this year. Examples: "What does an FQHC job actually look like week to week?" "How do I know if a contract is fair?" "Can I keep doing obstetrics?"
+
+### Set up the portal
+
+Sign in to the portal and check three things: your profile, your CITI and HIPAA training dates under **My Scholarly Portfolio**, and whether you have a mentor listed.
+
+## 3. Check in (about 10 minutes)
+
+The form asks a few questions about how the series and the scholarly project work, then your task:
+
+**Your task:** your three clinic puzzles (one or two sentences each), which one you'd most like to pursue and why, and your career question.
+
+{{submit}}

@@ -2,28 +2,36 @@
 
 **Track:** Career
 
-## By the end you will be able to
+A job interview runs both ways: they decide about you, and you find out what the job is really like. This session prepares you for both, and for negotiating the offer.
 
-- Prepare for a job interview and site visit.
-- Ask questions that show you how the practice really works.
-- Negotiate politely, with data.
+## What you'll be able to do
 
-## Before the session
+- Prepare clear answers to common interview questions.
+- Ask questions that show how a practice really works.
+- Negotiate politely, with facts.
 
-- Read the lesson: [Interviewing and negotiating](#/career/interviewing) (about 15 minutes).
-- Look up typical pay for family physicians in the regions you're considering (MGMA and AAFP surveys, recruiter data).
+## 1. Learn (about 25 minutes)
 
-## In the session
+{{lesson}}
 
-1. What employers want to know about you, and how to answer "tell me about yourself".
-2. Questions to ask: panel size, support staff, visit length, call, turnover, who left and why.
-3. Negotiating: what can usually move (start date, signing bonus, CME, schedule, loan help) and how to ask.
-4. Mock interviews in pairs.
+## 2. Apply (about 25 minutes)
 
-## Your one task
+### Answer with STAR
 
-Write your answer to "Why do you want to work here?" for one real job.
+Write a STAR answer (Situation, Task, Action, Result) to: *"Tell me about a time you disagreed with a colleague about a patient's care."* Keep it under two minutes spoken.
 
-## After the session
+> **Sample answer:** *Situation:* on nights, a cross-covering colleague wanted to discharge a patient whose sodium had dropped. *Task:* I was the senior and had to decide safely without undermining them. *Action:* I asked them to walk me through their reasoning, shared my concern about the trend, and suggested we call the attending together. *Result:* we kept the patient overnight, repeated labs and found an early SIADH. Afterwards we agreed to flag trends at sign-out. I learned to ask before I argue.
 
-Check yourself with the [career practice questions](#/career/quiz).
+### Your questions for them
+
+From the lesson's list and your own priorities, write the eight questions you'd ask at an interview, in the order you'd ask them.
+
+### Practice out loud
+
+Record yourself answering "Tell me about yourself" and "Why here?" for one real job. Two minutes each.
+
+## 3. Check in (about 15 minutes)
+
+**Your task:** your STAR answer, your eight questions, and your "Why here?" answer for one real job (written or as a recording).
+
+{{submit}}

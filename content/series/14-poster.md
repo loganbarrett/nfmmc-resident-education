@@ -2,22 +2,38 @@
 
 **Track:** Research
 
-## By the end you will be able to
+A good poster is understood in 30 seconds and remembered for its one main point. In this session you'll design yours and practice explaining it.
 
-- Lay out a poster that people understand in 30 seconds.
-- Give a two-minute talk about your poster.
-- Answer questions you can't fully answer.
+## What you'll be able to do
 
-## Before the session
+- Lay out a poster that people understand quickly.
+- Make one clear main figure.
+- Give a two-minute talk about your work.
 
-- Rough out your poster on one page: title, one main figure, three findings.
+## 1. Learn (about 15 minutes)
 
-## In the session
+This session focuses on the **Making the poster** part of the lesson.
 
-1. Good and bad posters, side by side.
-2. Figures: one message each, readable from 10 feet.
-3. Practice: each resident gives a two-minute walk-through and gets feedback.
+{{lesson}}
 
-## Your one task
+## 2. Apply (about 35 minutes)
 
-Make a full draft of your poster and send it to your mentor.
+### Plan it on one page
+
+Before opening any software, sketch your poster on paper: title, your one main figure, three key findings, and a conclusion box. Ask: if someone reads only the title and the conclusion, do they get the point?
+
+> **Sample answer:** *Title:* "One in three adults with diabetes in our clinic had no eye exam in a year." *Main figure:* bar chart of the percentage with each quality measure done, with the target shown as a line. *Findings:* the three measures with rates and counts. *Conclusion box (top right):* "Eye exams are the biggest gap; a referral-and-reminder bundle starts in 2027."
+
+### Build a draft
+
+Build a full draft using the hospital or meeting template. Check: title readable from 10 feet, body text at least 24 pt, IRB statement included, every number matching your results.
+
+### Record your two-minute talk
+
+Record yourself on your phone giving a two-minute walk-through of the poster: why it matters, what you did, what you found, what it means. Watch it back once.
+
+## 3. Check in (about 15 minutes)
+
+**Your task:** upload your poster draft (PDF or PowerPoint) and your two-minute recording. You'll get written feedback before the showcase.
+
+{{submit}}

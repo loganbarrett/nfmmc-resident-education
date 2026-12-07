@@ -2,28 +2,35 @@
 
 **Track:** AI · Research
 
-## By the end you will be able to
+AI can make you a faster, clearer writer, or put errors under your name. This session covers what journals allow, how to use AI as an editor, and what never to hand over.
 
-- Use AI to edit and organize your own writing without handing over your thinking.
+## What you'll be able to do
+
+- Use AI to edit your own writing without handing over your thinking.
 - Follow journal and meeting rules on AI use and disclosure.
-- Check AI output for invented references and wrong statistics.
+- Check AI output for invented references and changed numbers.
 
-## Before the session
+## 1. Learn (about 20 minutes)
 
-- Read the lesson: [Using AI for writing and research, responsibly](#/ai/writing) (about 15 minutes).
-- Bring a paragraph you've written for your project (no patient information).
+{{lesson}}
 
-## In the session
+## 2. Apply (about 25 minutes)
 
-1. What most journals require (following ICMJE): AI can't be an author; you disclose how you used it; you're responsible for everything in the paper.
-2. Good uses: tightening wording, checking structure against a reporting guideline, suggesting search terms, explaining a statistical method.
-3. Bad uses: writing results or citations you haven't checked, analyzing identifiable data in an unapproved tool.
-4. Live: edit your paragraph with an AI tool, then compare and decide what to keep.
+### Edit with AI, then judge the edit
 
-## Your one task
+1. Take one paragraph you've written for your project: background, methods or aims. **No patient information.**
+2. Ask an allowed AI tool: *"Edit this for clarity and concision. Keep all numbers and claims exactly as written. List each change and why."*
+3. Compare. For each change, decide: keep, change back, or rewrite yourself.
+4. Check every number, name and reference in the edited version against your original.
 
-Check the author instructions of the journal or meeting you're aiming for, and write down its AI rule.
+> **Sample answer:** A typical result: shorter sentences and plainer words (keep), a hedge removed so a claim sounds stronger than your data support (change back), and a citation that was summarized slightly wrongly (fix). If a number changed, that alone is a reason to always compare.
 
-## After the session
+### Find the AI rule
 
-Check yourself with the [AI practice questions](#/ai/quiz).
+Look up the author instructions for the journal or meeting you're aiming for. Find what it says about AI.
+
+## 3. Check in (about 15 minutes)
+
+**Your task:** paste your original paragraph and your final version, list the changes you rejected and why, and quote your target journal's or meeting's AI rule with its link.
+
+{{submit}}

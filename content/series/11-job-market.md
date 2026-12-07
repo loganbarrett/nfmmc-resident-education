@@ -2,28 +2,36 @@
 
 **Track:** Career
 
-## By the end you will be able to
+Family physicians are in demand almost everywhere. The hard part is knowing what you want and starting early enough. This session helps you with both.
 
-- Compare the main kinds of practice: hospital-employed, independent, FQHC, academic, urgent care, hospitalist and others.
+## What you'll be able to do
+
+- Compare the main kinds of family medicine practice.
 - Plan your job search timeline backwards from graduation.
-- Know where jobs are posted and how recruiters work.
+- Know where jobs are posted and how loan repayment programs work.
 
-## Before the session
+## 1. Learn (about 25 minutes)
 
-- Read the lesson: [The job market for family physicians](#/career/job-market) (about 15 minutes).
-- Write down what matters most to you in a first job: place, patients, hours, pay, teaching, loan repayment.
+{{lesson}}
 
-## In the session
+## 2. Apply (about 25 minutes)
 
-1. A panel or guest (a recent graduate, if possible): how they chose.
-2. Practice types and what a week looks like in each.
-3. Timeline: most residents start looking in PGY-2 and sign during PGY-3. Licensing and credentialing take months.
-4. Rural and underserved jobs, and the loan repayment that often comes with them (for example, the National Health Service Corps and state programs).
+### Rank your priorities
 
-## Your one task
+Rank these from most to least important to you, and write one line on why for your top three: location and family, scope (obstetrics, procedures, inpatient), schedule and call, pay, loan repayment, teaching, colleagues and culture, growth.
 
-Rank your top five priorities for a first job, and find two real job postings that fit them.
+### Read two real job postings
 
-## After the session
+Find two real postings that fit your top priorities (AAFP's career site, NYSAFP, Doximity or a health system's own site). For each, note: setting, scope, schedule, how pay is described, and loan repayment. Then list three questions the posting doesn't answer.
 
-Check yourself with the [career practice questions](#/career/quiz).
+> **Sample answer:** *Posting:* "Outpatient family physician, rural health system, 4 days a week, competitive salary plus productivity, NHSC-approved site, signing bonus." *Unanswered questions:* How many patients a day, and visit length? What's the call, and is there inpatient or obstetric work? What happens to the signing bonus if I leave in year one?
+
+### Your timeline
+
+Write your own job search timeline from now to your start date: when you'll decide on setting, start searching, interview, sign, and start licensing.
+
+## 3. Check in (about 15 minutes)
+
+**Your task:** your ranked priorities (top three with reasons), your two job postings (link and your notes), and your personal timeline.
+
+{{submit}}

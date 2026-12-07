@@ -2,23 +2,38 @@
 
 **Track:** Research
 
-## By the end you will be able to
+The abstract is what reviewers decide on, and what most people will ever read of your work. In this session you'll write yours and pick where to send it.
+
+## What you'll be able to do
 
 - Write a structured abstract within a meeting's word limit.
-- Pick a meeting and know its deadline.
-- Give and take useful feedback on an abstract.
+- Choose a meeting and know its deadline.
+- Review an abstract against the structure.
 
-## Before the session
+## 1. Learn (about 20 minutes)
 
-- Read [Abstracts, posters and publishing](#/research/present).
-- Draft your abstract, even if your results aren't final.
+{{lesson}}
 
-## In the session
+## 2. Apply (about 30 minutes)
 
-1. What reviewers look for, with two example abstracts.
-2. Pairs: swap abstracts and mark them against the structure.
-3. Choosing a meeting: STFM, NAPCRG, NYSAFP and regional research days; deadlines in the portal calendar.
+### Review this abstract
 
-## Your one task
+> **Show the abstract:** *Background:* Diabetes is very important. *Objective:* To look at diabetes in our clinic. *Methods:* We looked at charts. *Results:* Many patients had poor control and some did not have eye exams. *Conclusion:* Diabetes care at our clinic needs a lot of improvement and this study proves we need a new program.
 
-Send your revised abstract to your mentor, with the meeting and deadline you're aiming for.
+What's wrong with it? Try before revealing.
+
+> **Sample answer:** *Background* gives no reason this study matters. *Objective* isn't a question: what about diabetes? *Methods* lack design, setting, dates, who was included, what was measured and how it was analyzed. *Results* have no numbers: how many patients, what proportion had A1c over 9%, what proportion had eye exams. *Conclusion* overclaims: a descriptive chart review can't "prove" a program is needed. Better: "One in three adults with diabetes had no documented eye exam; a targeted outreach program could close this gap."
+
+### Write yours
+
+Draft your structured abstract with your real or expected results. Keep to 250–300 words unless your meeting says otherwise. If your results aren't in yet, write the results as placeholders ("X of Y patients (Z%)").
+
+### Choose a meeting
+
+Pick a meeting (STFM, NAPCRG, NYSAFP, a regional research day) and find its abstract deadline and word limit.
+
+## 3. Check in (about 15 minutes)
+
+**Your task:** paste your abstract, with the meeting, its deadline and its word limit. The series lead and your mentor will send comments.
+
+{{submit}}

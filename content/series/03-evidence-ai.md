@@ -2,30 +2,35 @@
 
 **Track:** Research · AI
 
-## By the end you will be able to
+Before you study something, find out what's already known. This session teaches a search workflow that uses PubMed and AI tools together, and the habit that keeps you from citing papers that don't exist.
+
+## What you'll be able to do
 
 - Run a focused PubMed search with filters and MeSH terms.
 - Find the current guideline on a topic in minutes.
-- Use AI search tools to start a search, and check every reference they give.
+- Use AI to speed up a search, and check every reference it gives.
 
-## Before the session
+## 1. Learn (about 20 minutes)
 
-- Read the lesson: [Finding and checking evidence with AI](#/ai/evidence) (about 15 minutes).
-- Search PubMed for your PICO question and save the three best articles.
+{{lesson}}
 
-## In the session
+## 2. Apply (about 25 minutes)
 
-1. PubMed in practice: keywords versus MeSH, the Clinical Queries filters, "similar articles", saving searches.
-2. Where guidelines live: USPSTF, specialty societies, AFP, Cochrane.
-3. AI research assistants: what they're good at (finding terms, summarizing a known paper) and what goes wrong (invented or misread citations).
-4. Live test: ask an AI tool a clinical question, then check each reference it gives against PubMed.
+### Search for your question
 
-> **Caution:** Never paste patient information into an AI tool that the hospital hasn't approved for it.
+1. Ask an AI tool (with no patient details) for synonyms and MeSH terms for each part of your PICO question.
+2. Run a PubMed search using those terms. Add filters for humans and the last 10 years. Note how many results you get.
+3. Check for a guideline or systematic review on your topic first.
+4. Pick the three most useful papers and read their abstracts.
 
-## Your one task
+### Catch the made-up reference
 
-Write a five-line summary of what's already known about your question, with real citations you've opened yourself.
+Ask a general chatbot: *"Give me three references on [your topic], with authors, journal and year."* Then check each one in PubMed or Google Scholar, using the four-step verification rule from the lesson. Record, for each: found exactly / found but details wrong / not found.
 
-## After the session
+> **Sample answer:** A typical result: one reference real and correct, one real paper with the wrong year or a misdescribed result, and one that can't be found at all. If all three check out, that's fine too; the point is that you only know because you checked.
 
-Check yourself with the [AI practice questions](#/ai/quiz).
+## 3. Check in (about 15 minutes)
+
+**Your task:** your PubMed search string and number of results; your three best papers (full citation, one line each on what it found); whether a guideline exists; and your chatbot reference check (found / wrong details / not found for each).
+
+{{submit}}

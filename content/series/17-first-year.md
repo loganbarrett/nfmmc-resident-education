@@ -2,30 +2,32 @@
 
 **Track:** Career
 
-## By the end you will be able to
+The paperwork to start work takes longer than most residents expect. This session gives you a checklist and timeline, and the money and wellbeing basics for your first year.
 
-- List the paperwork to start months before graduation: state license, DEA, credentialing, insurance enrollment.
+## What you'll be able to do
+
+- List the paperwork to start months before graduation.
 - Plan for board certification after residency.
-- Set up the basics of your finances and wellbeing for the first year.
+- Set up the financial and wellbeing basics for your first year.
 
-## Before the session
+## 1. Learn (about 25 minutes)
 
-- Read the lesson: [Your first year in practice](#/career/first-year) (about 15 minutes).
-- Check what your target state requires for a full medical license and how long it takes.
+{{lesson}}
 
-## In the session
+## 2. Apply (about 25 minutes)
 
-1. A timeline: license, DEA registration, hospital credentialing and payer enrollment can each take months.
-2. The ABFM certification exam and keeping certification up afterwards (see [The ITE and the certification exam](#/boards/exams)).
-3. Money: disability and life insurance, retirement, loans, and avoiding lifestyle creep.
-4. Wellbeing: setting limits on inbox and charting time, and finding a mentor in your new job.
+### Build your own start-up checklist
 
-> **Note:** This is general information, not financial advice.
+Make a list with target dates, working back from your start date, for: state license, DEA registration, hospital credentialing and privileges, payer enrollment (CAQH up to date), board exam, malpractice coverage confirmed, and disability insurance.
 
-## Your one task
+> **Sample answer:** Start date August 1. *November:* sign contract; start state license application. *December:* request training verification from program and medical school. *February:* hospital credentialing packet; update CAQH. *March:* license issued → DEA application. *April:* ABFM exam. *May:* confirm malpractice certificate; payer enrollment underway. *June:* disability insurance in place before residency coverage ends. *July:* EHR training, orientation.
 
-Make your own checklist with dates for license, DEA, credentialing and the board exam.
+### Look up your state's rules
 
-## After the session
+For the state you plan to work in, find the medical board's license application page and its listed processing time, and any rules on prescribing controlled substances (prescription monitoring checks, e-prescribing).
 
-Check yourself with the [career practice questions](#/career/quiz).
+## 3. Check in (about 15 minutes)
+
+**Your task:** your checklist with dates, the state you looked up, its license processing time, and one prescribing rule you found.
+
+{{submit}}

@@ -6,9 +6,8 @@
     {
       "id": "series",
       "title": "Research & Career Series",
-      "blurb": "Every other Tuesday, September to May: research, AI and getting ready for the job market, one step at a time.",
+      "blurb": "An online session every other Tuesday, September to May, done in your own time: research, AI and getting ready for the job market.",
       "day": "Tuesday",
-      "time": "",
       "intro": "content/series/overview.md",
       "pages": [
         {
@@ -17,7 +16,10 @@
           "title": "Kickoff: the year ahead",
           "date": "2026-09-01",
           "track": "Research · Career",
-          "file": "content/series/01-kickoff.md"
+          "file": "content/series/01-kickoff.md",
+          "lesson": "content/research/start.md",
+          "minutes": 50,
+          "form": ""
         },
         {
           "id": "question",
@@ -25,7 +27,10 @@
           "title": "Asking an answerable question",
           "date": "2026-09-15",
           "track": "Research",
-          "file": "content/series/02-question.md"
+          "file": "content/series/02-question.md",
+          "lesson": "content/research/question.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "evidence-ai",
@@ -33,7 +38,10 @@
           "title": "Finding evidence fast, with and without AI",
           "date": "2026-09-29",
           "track": "Research · AI",
-          "file": "content/series/03-evidence-ai.md"
+          "file": "content/series/03-evidence-ai.md",
+          "lesson": "content/ai/evidence.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "designs",
@@ -41,7 +49,10 @@
           "title": "Study designs: choosing yours",
           "date": "2026-10-13",
           "track": "Research",
-          "file": "content/series/04-designs.md"
+          "file": "content/series/04-designs.md",
+          "lesson": "content/research/designs.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "irb",
@@ -49,7 +60,10 @@
           "title": "The IRB, QI and protecting data",
           "date": "2026-10-27",
           "track": "Research",
-          "file": "content/series/05-irb.md"
+          "file": "content/series/05-irb.md",
+          "lesson": "content/research/irb.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "ai-clinic",
@@ -57,7 +71,10 @@
           "title": "AI in the clinic: what it can and can't do",
           "date": "2026-11-10",
           "track": "AI",
-          "file": "content/series/06-ai-clinic.md"
+          "file": "content/series/06-ai-clinic.md",
+          "lesson": "content/ai/how-it-works.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "stats-1",
@@ -65,7 +82,10 @@
           "title": "Statistics I: describing data and choosing a test",
           "date": "2026-11-24",
           "track": "Research",
-          "file": "content/series/07-stats-1.md"
+          "file": "content/series/07-stats-1.md",
+          "lesson": "content/research/stats.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "cv",
@@ -73,7 +93,10 @@
           "title": "Your CV and professional presence",
           "date": "2026-12-08",
           "track": "Career",
-          "file": "content/series/08-cv.md"
+          "file": "content/series/08-cv.md",
+          "lesson": "content/career/cv.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "stats-2",
@@ -81,7 +104,10 @@
           "title": "Statistics II: reading results",
           "date": "2027-01-05",
           "track": "Research",
-          "file": "content/series/09-stats-2.md"
+          "file": "content/series/09-stats-2.md",
+          "lesson": "content/research/stats.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "ai-writing",
@@ -89,7 +115,10 @@
           "title": "Using AI for writing and research, responsibly",
           "date": "2027-01-19",
           "track": "AI · Research",
-          "file": "content/series/10-ai-writing.md"
+          "file": "content/series/10-ai-writing.md",
+          "lesson": "content/ai/writing.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "job-market",
@@ -97,7 +126,10 @@
           "title": "The job market for family physicians",
           "date": "2027-02-02",
           "track": "Career",
-          "file": "content/series/11-job-market.md"
+          "file": "content/series/11-job-market.md",
+          "lesson": "content/career/job-market.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "abstract",
@@ -105,7 +137,10 @@
           "title": "Writing and submitting your abstract",
           "date": "2027-02-16",
           "track": "Research",
-          "file": "content/series/12-abstract.md"
+          "file": "content/series/12-abstract.md",
+          "lesson": "content/research/present.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "contracts",
@@ -113,7 +148,10 @@
           "title": "Contracts and compensation",
           "date": "2027-03-02",
           "track": "Career",
-          "file": "content/series/13-contracts.md"
+          "file": "content/series/13-contracts.md",
+          "lesson": "content/career/contracts.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "poster",
@@ -121,7 +159,10 @@
           "title": "Posters and presenting",
           "date": "2027-03-16",
           "track": "Research",
-          "file": "content/series/14-poster.md"
+          "file": "content/series/14-poster.md",
+          "lesson": "content/research/present.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "interviewing",
@@ -129,7 +170,10 @@
           "title": "Interviewing and negotiating",
           "date": "2027-03-30",
           "track": "Career",
-          "file": "content/series/15-interviewing.md"
+          "file": "content/series/15-interviewing.md",
+          "lesson": "content/career/interviewing.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "ai-tools",
@@ -137,7 +181,10 @@
           "title": "Judging AI tools and products",
           "date": "2027-04-13",
           "track": "AI · Career",
-          "file": "content/series/16-ai-tools.md"
+          "file": "content/series/16-ai-tools.md",
+          "lesson": "content/ai/evaluating.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "first-year",
@@ -145,7 +192,10 @@
           "title": "Your first year in practice",
           "date": "2027-04-27",
           "track": "Career",
-          "file": "content/series/17-first-year.md"
+          "file": "content/series/17-first-year.md",
+          "lesson": "content/career/first-year.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "showcase",
@@ -153,7 +203,9 @@
           "title": "Research showcase",
           "date": "2027-05-11",
           "track": "Research",
-          "file": "content/series/18-showcase.md"
+          "file": "content/series/18-showcase.md",
+          "minutes": 60,
+          "form": ""
         },
         {
           "id": "wrapup",
@@ -161,7 +213,9 @@
           "title": "Wrap-up and next year",
           "date": "2027-05-25",
           "track": "Research · Career",
-          "file": "content/series/19-wrapup.md"
+          "file": "content/series/19-wrapup.md",
+          "minutes": 55,
+          "form": ""
         }
       ]
     },

@@ -2,31 +2,34 @@
 
 **Track:** AI
 
-## By the end you will be able to
+AI tools are already in clinics: scribes, inbox drafts, summaries. This session explains how they work, where they help, where they fail, and the rules that protect patients and you.
 
-- Describe how large language models produce text, and why they can be confidently wrong.
-- Name the clinical uses that are common now: drafting notes and letters, ambient scribes, summarizing, patient education.
-- Apply the hospital's rules on patient privacy to AI tools.
+## What you'll be able to do
 
-## Before the session
+- Explain why language models can be confidently wrong.
+- Name the clinical uses that are common now, and what you must still check.
+- Apply privacy rules to any AI tool you're offered.
 
-- Read the lesson: [AI in the clinic: what it can and can't do](#/ai/how-it-works) (about 15 minutes).
-- Think of one task in your week that AI might speed up, and one where you would not trust it.
+## 1. Learn (about 25 minutes)
 
-## In the session
+{{lesson}}
 
-1. How these tools work, in plain terms: predicting likely text, not looking up facts.
-2. Where they help: first drafts, plain-language explanations, summaries you then check.
-3. Where they fail: invented facts and references, out-of-date guidance, bias, and missing context about the patient.
-4. Privacy: HIPAA, approved versus unapproved tools, and what never goes into a chatbot.
-5. Who's responsible: you sign the note, so you own what it says.
+## 2. Apply (about 20 minutes)
 
-> **Caution:** Use only tools the hospital has approved for patient information, and follow its policy.
+### Spot the errors
 
-## Your one task
+An AI scribe produced this draft after a visit for a cough. The clinician examined the throat and lungs and listened to the heart. Find what's wrong before you reveal.
 
-Use an approved AI tool on one non-patient task (a patient handout, a teaching summary). Check it line by line and note every error you find.
+> 54-year-old man with 5 days of cough and fever to 101°F. Denies shortness of breath. Exam: lungs clear, heart regular rate and rhythm, abdomen soft, non-tender, no edema. Assessment: acute bronchitis. Plan: azithromycin 500 mg daily for 10 days; return if worse.
 
-## After the session
+> **Sample answer:** Three problems. (1) *Abdomen and edema* weren't examined: the scribe added a normal exam that wasn't done. That's a false record if signed. (2) *Azithromycin for acute bronchitis* goes against guidelines (antibiotics usually aren't recommended), and *500 mg daily for 10 days* isn't a standard course; check what was actually said. (3) Missing: whether the patient was told what to expect (cough can last weeks). Fix all of it before signing; you own the note.
 
-Check yourself with the [AI practice questions](#/ai/quiz).
+### Try it safely
+
+Use an AI tool your hospital allows for non-patient work. Ask it to write a one-page patient handout on a common topic (for example, "managing a cold at home" or "how to take blood pressure at home"). Check it line by line against a trusted source and count the errors or problems you find.
+
+## 3. Check in (about 15 minutes)
+
+**Your task:** the topic you chose, the tool you used, and every error or problem you found in its handout (or "none found", with how you checked).
+
+{{submit}}

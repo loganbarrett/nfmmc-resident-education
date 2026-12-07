@@ -2,28 +2,34 @@
 
 **Track:** AI · Career
 
-## By the end you will be able to
+Every employer you interview with will be buying or using AI. Judging these tools well makes you a safer doctor and a more useful colleague. This session shows you how.
 
-- Ask the right questions about any AI tool your future employer uses or wants to buy.
-- Spot bias and validation problems in AI studies.
-- Explain your role when an AI tool and your judgment disagree.
+## What you'll be able to do
 
-## Before the session
+- Judge a predictive AI tool the way you'd judge a diagnostic test.
+- Spot bias and validation problems.
+- Ask the right questions of a vendor or employer.
 
-- Read the lesson: [Judging AI tools and products](#/ai/evaluating) (about 15 minutes).
-- Find one AI product used in primary care (a scribe, a risk score, an inbox assistant) and read its claims.
+## 1. Learn (about 25 minutes)
 
-## In the session
+{{lesson}}
 
-1. Questions to ask: what data it was trained and tested on, whether it was tested in patients like ours, how errors are found and fixed, where patient data goes.
-2. Bias: when a tool works less well for some groups, and how that shows up.
-3. Reading an AI study like any diagnostic study: sensitivity, specificity, and the population it was tested on.
-4. In a job interview: asking how a practice uses AI, and what that means for your work.
+## 2. Apply (about 25 minutes)
 
-## Your one task
+### Read the vendor's claims
 
-Write three questions you would ask a vendor or employer about the product you looked at.
+> **Show the vendor's claims:** "Our AI predicts which primary care patients will be hospitalized in the next 90 days with an AUROC of 0.91! Trained on 2 million patients. Clinics using it see fewer admissions. Fully HIPAA-compliant."
 
-## After the session
+What would you want to know before your clinic used it? Write at least five questions.
 
-Check yourself with the [AI practice questions](#/ai/quiz).
+> **Sample answer:** Where was the 0.91 measured: in the developer's own data, or externally in practices like ours? What's the sensitivity and PPV at the threshold we'd use, and how many patients a day would it flag? Is it calibrated? Was performance checked by race, sex, age and payer? "Fewer admissions" compared with what, and was it a trial or a before-and-after? Where does our data go; is there a BAA; is our data used to train it? Who monitors it after go-live?
+
+### Look at a real product
+
+Find one AI product used in primary care (a scribe, an inbox assistant, a risk score). Read its website or any published study, and note what it claims and what evidence it gives.
+
+## 3. Check in (about 15 minutes)
+
+**Your task:** the product you looked at, its main claims, the evidence offered (if any), and the three questions you'd most want answered before using it.
+
+{{submit}}

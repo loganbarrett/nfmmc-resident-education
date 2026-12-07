@@ -47,6 +47,8 @@
         const buf = [];
         while (i < lines.length && /^>/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
         const body = buf.join('\n');
+        const ans = body.match(/^\*\*(Sample answer|Answer|Show[^*]*):?\*\*\s*/i);
+        if (ans) { out.push(`<details class="answer"><summary>${ans[1].startsWith('Show') ? inline(ans[1]) : 'Show a sample answer'}</summary>${render(body.slice(ans[0].length))}</details>`); continue; }
         let cls = 'callout';
         if (/^\*\*Tip:?\*\*/.test(body)) cls += ' tip';
         else if (/^\*\*To fill in:?\*\*/i.test(body)) cls += ' fill';
