@@ -166,3 +166,26 @@ a.portal-off { color: var(--muted); text-decoration: underline dotted; cursor: h
   .top, #nav, .page-foot, .foot { display: none; }
   #main { padding: 0; }
 }
+
+/* Biweekly series */
+.sec-series { border-top-color: #be123c; }
+.next-up { display: grid; gap: 2px; background: #fff; border: 1px solid var(--line); border-left: 5px solid #be123c; border-radius: var(--radius); padding: 14px 18px; margin: 0 0 20px; text-decoration: none; color: var(--ink); }
+.next-up:hover { box-shadow: 0 6px 16px rgba(0,0,0,.08); color: var(--ink); }
+.next-up strong { font-size: 18px; }
+.next-label { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #be123c; }
+.next-cta { color: var(--blue-mid); font-size: 14px; margin-top: 4px; }
+.nav-date { display: inline-block; min-width: 46px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav-date.is-next { color: #be123c; font-weight: 700; }
+.series-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0 6px; }
+table.sessions td:first-child, table.sessions td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.sessions tr.st-past td { color: var(--muted); }
+table.sessions tr.st-next td, table.sessions tr.st-today td { background: #fff1f2; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.b-past { background: var(--line); color: var(--muted); }
+.b-next, .b-today { background: #be123c; color: #fff; }
+.b-upcoming { background: var(--blue-light); color: var(--blue); }
+.session-meta { font-weight: 600; color: var(--ink-2); margin: -4px 0 16px; }
+#nav ul a:has(.nav-date) { display: flex; gap: 4px; }
+.nav-date { flex: none; padding-top: 1px; }
+.sec-ai { border-top-color: #0891b2; }
+.sec-career { border-top-color: #4d7c0f; }

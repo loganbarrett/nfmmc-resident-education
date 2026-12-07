@@ -51,6 +51,38 @@
     return { n, of: section.pages.length };
   }
 
+  // ── Dated sessions (the biweekly series)
+  const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const shortDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  const longDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  function nextSession(s) { const t = todayISO(); return s.pages.find(p => p.date && p.date >= t) || null; }
+  function sessionStatus(s, pg) {
+    if (!pg.date) return '';
+    const nx = nextSession(s);
+    if (nx && nx.id === pg.id) return pg.date === todayISO() ? 'today' : 'next';
+    return pg.date < todayISO() ? 'past' : 'upcoming';
+  }
+  const STATUS_LABEL = { today: 'Today', next: 'Next session', past: 'Done', upcoming: 'Upcoming' };
+  function ics(s) {
+    const esc2 = t => String(t).replace(/[\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    const base = location.href.split('#')[0];
+    const ev = s.pages.filter(p => p.date).map(p => {
+      const d = p.date.replace(/-/g, '');
+      const next = new Date(p.date + 'T12:00:00'); next.setDate(next.getDate() + 1);
+      const d2 = `${next.getFullYear()}${String(next.getMonth() + 1).padStart(2, '0')}${String(next.getDate()).padStart(2, '0')}`;
+      return ['BEGIN:VEVENT', `UID:${s.id}-${p.id}-${d}@resident-education`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${d2}`,
+        `SUMMARY:${esc2(`${s.title} ${p.n ? '#' + p.n + ': ' : ''}${p.title}`)}`, `DESCRIPTION:${esc2((s.time ? s.time + '. ' : '') + 'Prep and plan: ' + base + '#/' + s.id + '/' + p.id)}`, 'END:VEVENT'].join('\r\n');
+    });
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Resident Education//EN', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  }
+  function downloadIcs(s) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics(s)], { type: 'text/calendar' }));
+    a.download = `${s.id}-sessions.ics`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
   function renderNav(route) {
     const [sec, page] = route;
     nav.innerHTML = `<a class="nav-home${!sec ? ' active' : ''}" href="#/">Home</a>` + site.sections.map(s => {
@@ -59,7 +91,7 @@
       const read = store.get('read', {});
       return `<div class="nav-sec${open ? ' open' : ''}">
         <a class="nav-sec-title${open && !page ? ' active' : ''}" href="#/${s.id}">${esc(s.title)} <span class="pill">${p.n}/${p.of}</span></a>
-        <ul>${s.pages.map(pg => `<li><a class="${open && page === pg.id ? 'active' : ''}" href="#/${s.id}/${pg.id}">${read[`${s.id}/${pg.id}`] ? '<span class="done" aria-label="read">✓</span>' : ''}${esc(pg.title)}</a></li>`).join('')}
+        <ul>${s.pages.map(pg => `<li><a class="${open && page === pg.id ? 'active' : ''}" href="#/${s.id}/${pg.id}">${read[`${s.id}/${pg.id}`] ? '<span class="done" aria-label="read">✓</span>' : ''}${pg.date ? `<span class="nav-date${['next', 'today'].includes(sessionStatus(s, pg)) ? ' is-next' : ''}">${shortDate(pg.date)}</span>` : ''}${esc(pg.title)}</a></li>`).join('')}
         ${s.quiz ? `<li><a class="quiz-link${open && page === 'quiz' ? ' active' : ''}" href="#/${s.id}/quiz">Practice questions</a></li>` : ''}</ul>
       </div>`;
     }).join('');
@@ -70,12 +102,20 @@
     main.innerHTML = `
       <section class="hero">
         <h1>Resident Education</h1>
-        <p>Everything a family medicine resident or rotating student needs to learn here, in one place: research, conference, boards and the program itself. Faculty add to it as the year goes on.</p>
+        <p>Everything a family medicine resident or rotating student needs to learn here, in one place: the Research &amp; Career Series, research, conference, boards and the program itself. Faculty add to it as the year goes on.</p>
         <div class="hero-actions">
           <a class="btn" href="#/program/welcome">New here? Start with week one</a>
           <a class="btn ghost" href="#/research/start">Plan your scholarly project</a>
         </div>
       </section>
+      ${site.sections.filter(s => s.pages.some(p => p.date)).map(s => {
+        const nx = nextSession(s);
+        return nx ? `<a class="next-up" href="#/${s.id}/${nx.id}">
+          <span class="next-label">${nx.date === todayISO() ? 'Today' : 'Next session'} · ${esc(s.title)}</span>
+          <strong>${nx.n ? `${nx.n}. ` : ''}${esc(nx.title)}</strong>
+          <span>${longDate(nx.date)}${s.time ? ', ' + esc(s.time) : ''}${nx.track ? ` · ${esc(nx.track)}` : ''}</span>
+          <span class="next-cta">See what to do before →</span></a>` : '';
+      }).join('')}
       <div class="cards">${site.sections.map(s => {
         const p = progress(s);
         const pct = p.of ? Math.round(100 * p.n / p.of) : 0;
@@ -90,9 +130,22 @@
     upcoming($('#upcoming'), 3);
   }
 
-  function section(s) {
+  async function section(s) {
     document.title = `${s.title} · Resident Education`;
     const read = store.get('read', {});
+    if (s.pages.some(p => p.date)) {
+      const intro = s.intro ? Markdown.render(await fetchText(s.intro)) : `<h1>${esc(s.title)}</h1><p class="lede">${esc(s.blurb)}</p>`;
+      main.innerHTML = `<p class="crumbs"><a href="#/">Home</a></p><div class="prose">${intro}</div>
+        <div class="series-tools"><button class="btn ghost" id="ics">Add all sessions to my calendar</button>
+          <span class="muted">${esc(s.day ? s.day + 's' : '')}${s.time ? ', ' + esc(s.time) : ''}${s.day || s.time ? ', every other week' : ''}</span></div>
+        <div class="table-wrap"><table class="sessions"><thead><tr><th>#</th><th>Date</th><th>Session</th><th>Track</th><th></th></tr></thead><tbody>
+        ${s.pages.map(pg => { const st = sessionStatus(s, pg); return `<tr class="st-${st}"><td>${pg.n || ''}</td><td>${pg.date ? shortDate(pg.date) : ''}</td>
+          <td><a href="#/${s.id}/${pg.id}">${esc(pg.title)}</a></td><td><small>${esc(pg.track || '')}</small></td>
+          <td>${st ? `<span class="badge b-${st}">${STATUS_LABEL[st]}</span>` : ''}${read[`${s.id}/${pg.id}`] ? ' <span class="done">✓</span>' : ''}</td></tr>`; }).join('')}
+        </tbody></table></div>`;
+      $('#ics').onclick = () => downloadIcs(s);
+      return;
+    }
     main.innerHTML = `<p class="crumbs"><a href="#/">Home</a></p>
       <h1>${esc(s.title)}</h1><p class="lede">${esc(s.blurb)}</p>
       <ol class="toc">${s.pages.map(pg => `<li><a href="#/${s.id}/${pg.id}">${esc(pg.title)}</a>${read[`${s.id}/${pg.id}`] ? ' <span class="done">✓ read</span>' : ''}</li>`).join('')}</ol>
@@ -117,6 +170,14 @@
           ${next ? `<a href="#/${s.id}/${next.id}">${esc(next.title)} →</a>` : (s.quiz ? `<a href="#/${s.id}/quiz">Practice questions →</a>` : '<span></span>')}
         </div>
       </div>`;
+    if (pg.date) {
+      const st = sessionStatus(s, pg);
+      const meta = document.createElement('p');
+      meta.className = 'session-meta';
+      meta.innerHTML = `${pg.n ? `Session ${pg.n} · ` : ''}${longDate(pg.date)}${s.time ? ', ' + esc(s.time) : ''} <span class="badge b-${st}">${STATUS_LABEL[st]}</span>`;
+      const h1 = main.querySelector('.prose h1');
+      if (h1) h1.after(meta);
+    }
     $('#mark-read').addEventListener('change', e => {
       const r = store.get('read', {}); if (e.target.checked) r[key] = new Date().toISOString(); else delete r[key];
       store.set('read', r); renderNav([s.id, pg.id]);
@@ -292,7 +353,7 @@
         const s = site.sections.find(x => x.id === parts[0]);
         renderNav(s ? [s.id, parts[1]] : []);
         if (!s) home();
-        else if (!parts[1]) section(s);
+        else if (!parts[1]) await section(s);
         else if (parts[1] === 'quiz' && s.quiz) await quiz(s);
         else {
           const pg = s.pages.find(p => p.id === parts[1]);

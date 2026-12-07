@@ -1,0 +1,87 @@
+{
+  "title": "Career readiness: practice questions",
+  "intro": "Scenarios on CVs, the job search, contracts and starting practice.\n\n> **Note:** General education, not legal or financial advice.",
+  "questions": [
+    {
+      "id": "cv-accuracy",
+      "topic": "CV",
+      "stem": "Your abstract has been submitted to a meeting but you haven't heard back. How should it appear on your CV?",
+      "choices": ["As a presentation, since it will probably be accepted", "Listed as 'submitted', with the meeting and date", "Left off until it's published in a journal", "As a publication", "As 'accepted pending review'"],
+      "answer": 1,
+      "explanation": "Be exact about status: submitted, accepted, presented, published. Overstating a CV item is a professionalism problem that credentialing checks can find.",
+      "source": "[Your CV and professional presence](#/career/cv)"
+    },
+    {
+      "id": "cv-content",
+      "topic": "CV",
+      "stem": "Which item should NOT be on a US physician CV?",
+      "choices": ["Languages you speak", "BLS and ACLS certification", "Your date of birth and a photo", "Committee work", "Expected residency completion date"],
+      "answer": 2,
+      "explanation": "Date of birth, photo, marital status and similar personal details are left off US CVs; they're not relevant and invite bias. Languages, certifications and service are all useful.",
+      "source": "[Your CV and professional presence](#/career/cv)"
+    },
+    {
+      "id": "tail",
+      "topic": "Contracts",
+      "stem": "Your employer provides claims-made malpractice insurance. You leave after two years, and a patient you saw in year one files a claim a year later. What coverage protects you?",
+      "choices": ["The claims-made policy, since the visit happened while you were covered", "Tail coverage (an extended reporting endorsement)", "Your new employer's occurrence policy, automatically", "Your state license", "None is needed after you leave"],
+      "answer": 1,
+      "explanation": "Claims-made policies cover claims made while the policy is active. After you leave, tail coverage protects you from later claims about past care. Find out in the contract who pays for it.",
+      "source": "[Contracts and compensation](#/career/contracts)"
+    },
+    {
+      "id": "wrvu",
+      "topic": "Contracts",
+      "stem": "An offer pays $55 per wRVU with no guaranteed base. Why might this be risky in your first year?",
+      "choices": ["wRVU values are set by each employer and change monthly", "A new panel takes time to fill, so early productivity and pay may be low", "wRVUs don't count preventive visits", "Productivity pay is illegal for employed physicians", "There's no risk; productivity pay is always higher"],
+      "answer": 1,
+      "explanation": "With pay tied only to productivity, a slowly growing panel means low early pay. A guaranteed base for the first one to two years is a common protection to ask for.",
+      "source": "[Contracts and compensation](#/career/contracts)"
+    },
+    {
+      "id": "noncompete",
+      "topic": "Contracts",
+      "stem": "Which change to a non-compete clause would usually help you most?",
+      "choices": ["A longer time period with a smaller radius", "Applying it to every site the health system owns", "Limiting it to the sites you actually work at, and dropping it if the employer ends the contract without cause", "Adding a non-solicitation clause", "Making it start on your first day of work"],
+      "answer": 2,
+      "explanation": "Smaller scope (your own sites, a smaller radius, shorter time) and no non-compete when you're let go without cause are common, reasonable asks. State law varies and has been changing; have a lawyer review it.",
+      "source": "[Contracts and compensation](#/career/contracts)"
+    },
+    {
+      "id": "pslf",
+      "topic": "Loans",
+      "stem": "A resident plans to use Public Service Loan Forgiveness. Which move would end their eligibility for the loans involved?",
+      "choices": ["Taking a job at a nonprofit hospital", "Refinancing the federal loans with a private lender", "Making payments during residency", "Working at an FQHC", "Certifying employment each year"],
+      "answer": 1,
+      "explanation": "Refinancing federal loans with a private lender turns them into private loans, which don't qualify for PSLF. Nonprofit hospitals and FQHCs are usually qualifying employers, and payments during residency can count. Check current rules at studentaid.gov.",
+      "source": "[Your first year in practice](#/career/first-year); studentaid.gov"
+    },
+    {
+      "id": "timeline",
+      "topic": "Job search",
+      "stem": "You'll finish residency in June. When should licensing and credentialing for your new job ideally begin?",
+      "choices": ["The week after graduation", "In May", "About six to nine months before your start date, once you've signed", "After your first paycheck", "Only after you pass the board exam"],
+      "answer": 2,
+      "explanation": "State licensing, DEA registration, hospital credentialing and payer enrollment can each take months. Starting late can delay your start date or leave visits unpaid.",
+      "source": "[Your first year in practice](#/career/first-year)"
+    },
+    {
+      "id": "j1",
+      "topic": "Job search",
+      "stem": "A PGY-2 on a J-1 visa wants to stay in the US after residency. What's the usual route to plan for?",
+      "choices": ["Nothing; J-1 visas convert to green cards automatically", "A J-1 waiver job, often through a state's Conrad 30 program, usually in an underserved area", "Applying for a new J-1 for practice", "Waiting until after board certification", "Any job with an H-1B employer, with no waiver"],
+      "answer": 1,
+      "explanation": "Most J-1 physicians must either return home for two years or get a waiver, commonly through Conrad 30 (each state may sponsor up to 30 a year) or federal programs. Positions fill early, so start in PGY-2 and talk to an immigration attorney.",
+      "source": "[The job market for family physicians](#/career/job-market)"
+    },
+    {
+      "id": "negotiate",
+      "topic": "Interviewing",
+      "stem": "You've received a written offer you like, but the signing bonus is lower than survey data suggest for the region. What's the best approach?",
+      "choices": ["Accept and hope for a raise later", "Reject the offer outright", "Thank them, say you want to make it work, and ask about all your points at once, with data", "Ask for one change now and others after they agree", "Ask for changes only after signing"],
+      "answer": 2,
+      "explanation": "Negotiating is normal. Raise every point together, politely and with evidence, and make sure the final agreement is in writing.",
+      "source": "[Interviewing and negotiating](#/career/interviewing)"
+    }
+  ]
+}

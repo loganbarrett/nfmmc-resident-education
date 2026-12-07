@@ -12,6 +12,7 @@ Tick items off as you go. Your ticks are saved in this browser only.
 - [ ] Complete CITI Human Subjects training and HIPAA training, and record the dates in the portal
 - [ ] Get your badge, parking and call-room access
 - [ ] Learn where conference is held and add it to your calendar
+- [ ] Add the [Research & Career Series](#/series) to your calendar (every other Tuesday)
 - [ ] Meet your faculty advisor
 - [ ] Read the resident handbook and the supervision policy
 

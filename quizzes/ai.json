@@ -1,0 +1,87 @@
+{
+  "title": "AI in medicine: practice questions",
+  "intro": "Scenarios on using AI tools safely in clinic, in research and when judging AI products.",
+  "questions": [
+    {
+      "id": "ai-hallucination",
+      "topic": "How it works",
+      "stem": "A resident asks a general-purpose chatbot for the first-line treatment of a condition and gets a confident, well-written answer citing a 2025 guideline. What's the most important next step?",
+      "choices": ["Use the answer; chatbots are trained on guidelines", "Ask the chatbot whether it is sure", "Check the recommendation against the actual guideline or a trusted point-of-care reference", "Ask a second chatbot and use the answer if they agree", "Document that AI was consulted"],
+      "answer": 2,
+      "explanation": "Language models produce likely-sounding text and can invent or misstate guidelines and citations. Asking the model whether it's sure, or asking another model, doesn't verify anything. Check the original source.",
+      "source": "[AI in the clinic](#/ai/how-it-works)"
+    },
+    {
+      "id": "ai-phi",
+      "topic": "Privacy",
+      "stem": "You want help wording a letter to a specialist about a patient with a rare disease in a small town. Which approach fits HIPAA and hospital policy?",
+      "choices": ["Paste the note into your personal chatbot account, leaving out the patient's name", "Paste it in but change the patient's age by a year", "Use only a tool the hospital has approved for patient information, or ask for wording help in general terms with no patient details", "Use any tool as long as you delete the conversation afterwards", "Email the note to yourself and use a chatbot at home"],
+      "answer": 2,
+      "explanation": "Removing the name doesn't de-identify a record: a rare diagnosis plus a small town can identify someone, and HIPAA's Safe Harbor method lists 18 identifiers. Consumer tools aren't covered by the hospital's business associate agreements.",
+      "source": "[AI in the clinic](#/ai/how-it-works); HIPAA de-identification guidance (HHS)"
+    },
+    {
+      "id": "ai-scribe",
+      "topic": "Clinical use",
+      "stem": "An ambient AI scribe drafts your note after a visit. It reads well and lists a normal cardiac exam. You didn't examine the heart. What should you do?",
+      "choices": ["Sign it; the exam was probably normal", "Remove the findings you didn't do and review every other line before signing", "Add a disclaimer that AI wrote the note", "Report the patient's visit as incomplete", "Leave it and do the exam at the next visit"],
+      "answer": 1,
+      "explanation": "Scribes can add findings that weren't done or mishear doses and plans. Documenting an exam you didn't do is a false record, whoever drafted it. You're responsible for everything you sign.",
+      "source": "[AI in the clinic](#/ai/how-it-works)"
+    },
+    {
+      "id": "ai-automation-bias",
+      "topic": "How it works",
+      "stem": "A tired resident accepts a decision-support suggestion that turns out to be wrong, one they'd likely have caught on their own. This is an example of:",
+      "choices": ["Confirmation bias", "Automation bias", "Recall bias", "Alert fatigue", "Selection bias"],
+      "answer": 1,
+      "explanation": "Automation bias is the tendency to trust a machine's output and stop looking for errors. Alert fatigue is different: ignoring alerts because there are too many.",
+      "source": "[AI in the clinic](#/ai/how-it-works)"
+    },
+    {
+      "id": "ai-citation",
+      "topic": "Evidence",
+      "stem": "A chatbot gives you five references for your literature review. Two can't be found in PubMed or Google Scholar after a careful search. What's the best explanation and action?",
+      "choices": ["They're too new to be indexed; cite them anyway", "They're probably fabricated; don't cite them, and check the other three by opening them", "They're in a paywalled journal; cite the chatbot instead", "Ask the chatbot for the DOI and cite that", "Cite them as 'personal communication'"],
+      "answer": 1,
+      "explanation": "Chatbots can invent references that look real, or misquote real ones. Never cite a paper you haven't opened yourself, and check that the real ones say what the chatbot claimed.",
+      "source": "[Finding and checking evidence with AI](#/ai/evidence)"
+    },
+    {
+      "id": "ai-icmje",
+      "topic": "Writing",
+      "stem": "You used an AI tool to edit the language of your manuscript. Under ICMJE recommendations, what should you do?",
+      "choices": ["List the AI tool as a co-author", "Nothing; language editing never needs disclosure", "Disclose the use (usually in the acknowledgments) and take responsibility for the content", "Cite the AI tool in the references", "Ask the journal for permission after acceptance"],
+      "answer": 2,
+      "explanation": "AI tools can't be authors because they can't take responsibility for the work. ICMJE asks authors to disclose AI use (writing help in the acknowledgments, use in the research in the methods), and authors stay responsible for everything. Check each journal's own rules too.",
+      "source": "ICMJE Recommendations (2023 update); [Using AI for writing and research](#/ai/writing)"
+    },
+    {
+      "id": "ai-validation",
+      "topic": "Judging AI tools",
+      "stem": "A vendor says its deterioration-alert model has an AUROC of 0.88 in its development data. What's the most important question before your clinic adopts it?",
+      "choices": ["What programming language was it written in?", "How does it perform when tested externally, in patients like ours, at the alert threshold we'd use?", "How many hospitals have bought it?", "Is the AUROC above 0.5?", "Does it use deep learning?"],
+      "answer": 1,
+      "explanation": "Performance often drops outside the developer's own data. Ask for external validation in a similar population, and for sensitivity, PPV and alert volume at the threshold you'd actually use.",
+      "source": "Wong A et al., JAMA Intern Med 2021; [Judging AI tools and products](#/ai/evaluating)"
+    },
+    {
+      "id": "ai-proxy-bias",
+      "topic": "Judging AI tools",
+      "stem": "An algorithm used past health care costs to predict which patients needed extra care management. It under-identified Black patients with the same level of illness. What kind of problem is this?",
+      "choices": ["Overfitting", "Proxy (label) bias: cost was a poor stand-in for need", "Random error", "Calibration drift over time", "Alert fatigue"],
+      "answer": 1,
+      "explanation": "Less money had historically been spent on Black patients with the same illness burden, so a model predicting cost underestimated their need. The choice of outcome built the bias in.",
+      "source": "Obermeyer Z et al., Science 2019; [Judging AI tools and products](#/ai/evaluating)"
+    },
+    {
+      "id": "ai-calibration",
+      "topic": "Judging AI tools",
+      "stem": "Among patients a model labels as having a 20% risk, about 45% go on to have the outcome. The model is:",
+      "choices": ["Well calibrated", "Poorly calibrated: it underestimates risk in this group", "Poorly calibrated: it overestimates risk in this group", "Highly specific", "Overfitted to this group"],
+      "answer": 1,
+      "explanation": "Calibration asks whether predicted risks match what actually happens. Predicting 20% when 45% have the outcome is underestimation. A model can rank patients well (good AUROC) and still be poorly calibrated.",
+      "source": "[Judging AI tools and products](#/ai/evaluating)"
+    }
+  ]
+}
