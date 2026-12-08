@@ -6,7 +6,13 @@
       "id": "cv-accuracy",
       "topic": "CV",
       "stem": "Your abstract has been submitted to a meeting but you haven't heard back. How should it appear on your CV?",
-      "choices": ["As a presentation, since it will probably be accepted", "Listed as 'submitted', with the meeting and date", "Left off until it's published in a journal", "As a publication", "As 'accepted pending review'"],
+      "choices": [
+        "As a presentation, since it will probably be accepted",
+        "Listed as 'submitted', with the meeting and date",
+        "Left off until it's published in a journal",
+        "As a publication",
+        "As 'accepted pending review'"
+      ],
       "answer": 1,
       "explanation": "Be exact about status: submitted, accepted, presented, published. Overstating a CV item is a professionalism problem that credentialing checks can find.",
       "source": "[Your CV and professional presence](#/career/cv)"
@@ -15,7 +21,13 @@
       "id": "cv-content",
       "topic": "CV",
       "stem": "Which item should NOT be on a US physician CV?",
-      "choices": ["Languages you speak", "BLS and ACLS certification", "Your date of birth and a photo", "Committee work", "Expected residency completion date"],
+      "choices": [
+        "Languages you speak",
+        "BLS and ACLS certification",
+        "Your date of birth and a photo",
+        "Committee work",
+        "Expected residency completion date"
+      ],
       "answer": 2,
       "explanation": "Date of birth, photo, marital status and similar personal details are left off US CVs; they're not relevant and invite bias. Languages, certifications and service are all useful.",
       "source": "[Your CV and professional presence](#/career/cv)"
@@ -24,7 +36,13 @@
       "id": "tail",
       "topic": "Contracts",
       "stem": "Your employer provides claims-made malpractice insurance. You leave after two years, and a patient you saw in year one files a claim a year later. What coverage protects you?",
-      "choices": ["The claims-made policy, since the visit happened while you were covered", "Tail coverage (an extended reporting endorsement)", "Your new employer's occurrence policy, automatically", "Your state license", "None is needed after you leave"],
+      "choices": [
+        "The claims-made policy, since the visit happened while you were covered",
+        "Tail coverage (an extended reporting endorsement)",
+        "Your new employer's occurrence policy, automatically",
+        "Your state license",
+        "None is needed after you leave"
+      ],
       "answer": 1,
       "explanation": "Claims-made policies cover claims made while the policy is active. After you leave, tail coverage protects you from later claims about past care. Find out in the contract who pays for it.",
       "source": "[Contracts and compensation](#/career/contracts)"
@@ -33,7 +51,13 @@
       "id": "wrvu",
       "topic": "Contracts",
       "stem": "An offer pays $55 per wRVU with no guaranteed base. Why might this be risky in your first year?",
-      "choices": ["wRVU values are set by each employer and change monthly", "A new panel takes time to fill, so early productivity and pay may be low", "wRVUs don't count preventive visits", "Productivity pay is illegal for employed physicians", "There's no risk; productivity pay is always higher"],
+      "choices": [
+        "wRVU values are set by each employer and change monthly",
+        "A new panel takes time to fill, so early productivity and pay may be low",
+        "wRVUs don't count preventive visits",
+        "Productivity pay is illegal for employed physicians",
+        "There's no risk; productivity pay is always higher"
+      ],
       "answer": 1,
       "explanation": "With pay tied only to productivity, a slowly growing panel means low early pay. A guaranteed base for the first one to two years is a common protection to ask for.",
       "source": "[Contracts and compensation](#/career/contracts)"
@@ -42,7 +66,13 @@
       "id": "noncompete",
       "topic": "Contracts",
       "stem": "Which change to a non-compete clause would usually help you most?",
-      "choices": ["A longer time period with a smaller radius", "Applying it to every site the health system owns", "Limiting it to the sites you actually work at, and dropping it if the employer ends the contract without cause", "Adding a non-solicitation clause", "Making it start on your first day of work"],
+      "choices": [
+        "A longer time period with a smaller radius",
+        "Applying it to every site the health system owns",
+        "Limiting it to the sites you actually work at, and dropping it if the employer ends the contract without cause",
+        "Adding a non-solicitation clause",
+        "Making it start on your first day of work"
+      ],
       "answer": 2,
       "explanation": "Smaller scope (your own sites, a smaller radius, shorter time) and no non-compete when you're let go without cause are common, reasonable asks. State law varies and has been changing; have a lawyer review it.",
       "source": "[Contracts and compensation](#/career/contracts)"
@@ -51,7 +81,13 @@
       "id": "pslf",
       "topic": "Loans",
       "stem": "A resident plans to use Public Service Loan Forgiveness. Which move would end their eligibility for the loans involved?",
-      "choices": ["Taking a job at a nonprofit hospital", "Refinancing the federal loans with a private lender", "Making payments during residency", "Working at an FQHC", "Certifying employment each year"],
+      "choices": [
+        "Taking a job at a nonprofit hospital",
+        "Refinancing the federal loans with a private lender",
+        "Making payments during residency",
+        "Working at an FQHC",
+        "Certifying employment each year"
+      ],
       "answer": 1,
       "explanation": "Refinancing federal loans with a private lender turns them into private loans, which don't qualify for PSLF. Nonprofit hospitals and FQHCs are usually qualifying employers, and payments during residency can count. Check current rules at studentaid.gov.",
       "source": "[Your first year in practice](#/career/first-year); studentaid.gov"
@@ -60,7 +96,13 @@
       "id": "timeline",
       "topic": "Job search",
       "stem": "You'll finish residency in June. When should licensing and credentialing for your new job ideally begin?",
-      "choices": ["The week after graduation", "In May", "About six to nine months before your start date, once you've signed", "After your first paycheck", "Only after you pass the board exam"],
+      "choices": [
+        "The week after graduation",
+        "In May",
+        "About six to nine months before your start date, once you've signed",
+        "After your first paycheck",
+        "Only after you pass the board exam"
+      ],
       "answer": 2,
       "explanation": "State licensing, DEA registration, hospital credentialing and payer enrollment can each take months. Starting late can delay your start date or leave visits unpaid.",
       "source": "[Your first year in practice](#/career/first-year)"
@@ -69,7 +111,13 @@
       "id": "j1",
       "topic": "Job search",
       "stem": "A PGY-2 on a J-1 visa wants to stay in the US after residency. What's the usual route to plan for?",
-      "choices": ["Nothing; J-1 visas convert to green cards automatically", "A J-1 waiver job, often through a state's Conrad 30 program, usually in an underserved area", "Applying for a new J-1 for practice", "Waiting until after board certification", "Any job with an H-1B employer, with no waiver"],
+      "choices": [
+        "Nothing; J-1 visas convert to green cards automatically",
+        "A J-1 waiver job, often through a state's Conrad 30 program, usually in an underserved area",
+        "Applying for a new J-1 for practice",
+        "Waiting until after board certification",
+        "Any job with an H-1B employer, with no waiver"
+      ],
       "answer": 1,
       "explanation": "Most J-1 physicians must either return home for two years or get a waiver, commonly through Conrad 30 (each state may sponsor up to 30 a year) or federal programs. Positions fill early, so start in PGY-2 and talk to an immigration attorney.",
       "source": "[The job market for family physicians](#/career/job-market)"
@@ -78,10 +126,376 @@
       "id": "negotiate",
       "topic": "Interviewing",
       "stem": "You've received a written offer you like, but the signing bonus is lower than survey data suggest for the region. What's the best approach?",
-      "choices": ["Accept and hope for a raise later", "Reject the offer outright", "Thank them, say you want to make it work, and ask about all your points at once, with data", "Ask for one change now and others after they agree", "Ask for changes only after signing"],
+      "choices": [
+        "Accept and hope for a raise later",
+        "Reject the offer outright",
+        "Thank them, say you want to make it work, and ask about all your points at once, with data",
+        "Ask for one change now and others after they agree",
+        "Ask for changes only after signing"
+      ],
       "answer": 2,
       "explanation": "Negotiating is normal. Raise every point together, politely and with evidence, and make sure the final agreement is in writing.",
       "source": "[Interviewing and negotiating](#/career/interviewing)"
+    },
+    {
+      "id": "well-ask",
+      "topic": "Wellness",
+      "stem": "A resident worries that asking a struggling colleague about suicidal thoughts might put the idea in their head. What is correct?",
+      "choices": [
+        "Asking directly does not plant the idea and can open the door to help",
+        "It's safer to hint than to ask",
+        "Only a psychiatrist should ask",
+        "Asking increases risk",
+        "It should be raised only by email"
+      ],
+      "answer": 0,
+      "explanation": "Asking directly and privately about suicidal thoughts does not increase risk. If the answer is yes, stay with them and call or text 988 together, or contact the supervising attending.",
+      "source": "[Sustaining yourself in residency](#/career/wellness)"
+    },
+    {
+      "id": "well-drive",
+      "topic": "Wellness",
+      "stem": "After a busy night shift, an intern nodded off during sign-out and plans to drive 40 minutes home. What is the best advice?",
+      "choices": [
+        "Drink a large coffee and drive with the window open",
+        "Drive but stop if they feel sleepy",
+        "Take a ride service or transit, or nap first",
+        "Call a friend while driving to stay awake",
+        "Drive fast to get home sooner"
+      ],
+      "answer": 2,
+      "explanation": "Drowsy driving after call is a real danger. A ride, transit or a nap before driving are the safe options.",
+      "source": "[Sustaining yourself in residency](#/career/wellness)"
+    },
+    {
+      "id": "well-signs",
+      "topic": "Wellness",
+      "stem": "Which finding most clearly needs more than rest and a weekend off?",
+      "choices": [
+        "Feeling tired after a long call",
+        "Wanting a vacation",
+        "Being frustrated with the EHR",
+        "Thoughts of not wanting to be alive",
+        "Missing a social event"
+      ],
+      "answer": 3,
+      "explanation": "Thoughts of not wanting to be alive are a warning sign that needs help now: call or text 988, or contact your program director, advisor or the employee assistance program.",
+      "source": "[Sustaining yourself in residency](#/career/wellness)"
+    },
+    {
+      "id": "money-pslf-certify",
+      "topic": "Personal finance",
+      "stem": "A resident on an income-driven plan with Direct Loans works for a non-profit hospital. What's the best way to protect PSLF credit?",
+      "choices": [
+        "Wait until 120 payments, then apply",
+        "Certify employment each year and when changing jobs, using the PSLF Help Tool, and keep records",
+        "Switch to private loans for a lower rate",
+        "Pause payments during residency",
+        "Nothing; it's automatic"
+      ],
+      "answer": 1,
+      "explanation": "Certifying employment yearly and at every job change catches problems early. Refinancing into private loans removes PSLF eligibility. This is general education, not personal financial advice.",
+      "source": "[Money basics: loans, PSLF and disability insurance](#/career/money-basics)"
+    },
+    {
+      "id": "money-disability",
+      "topic": "Personal finance",
+      "stem": "A PGY-2 compares disability policies. Which feature lets them raise coverage later without new medical underwriting?",
+      "choices": [
+        "Residual disability rider",
+        "Own-occupation definition",
+        "Elimination period",
+        "Future increase option",
+        "Group coverage"
+      ],
+      "answer": 3,
+      "explanation": "A future increase (future purchase) option lets you buy more coverage as income rises without proving your health again. Residual riders cover partial disability.",
+      "source": "[Money basics: loans, PSLF and disability insurance](#/career/money-basics)"
+    },
+    {
+      "id": "money-plans",
+      "topic": "Personal finance",
+      "stem": "A resident read on a forum that one specific income-driven plan is the best choice. What should they do?",
+      "choices": [
+        "Enroll immediately",
+        "Ignore income-driven plans entirely",
+        "Refinance with a private lender",
+        "Ask a co-resident which plan they chose",
+        "Check studentaid.gov for the plans currently available for their loans, since plans and rules change"
+      ],
+      "answer": 4,
+      "explanation": "Federal repayment plans changed under a 2025 law and keep changing. Which plans you can use depends on when you borrowed. Check studentaid.gov and your servicer, and consider a fee-only adviser for big decisions.",
+      "source": "[Money basics: loans, PSLF and disability insurance](#/career/money-basics)"
+    },
+    {
+      "id": "teach-omp",
+      "topic": "Teaching",
+      "stem": "A student presents a patient and stops, waiting. You ask, 'What do you think is going on?' Which one-minute preceptor step is this?",
+      "choices": [
+        "Probe for supporting evidence",
+        "Teach a general rule",
+        "Get a commitment",
+        "Reinforce what was done right",
+        "Correct mistakes"
+      ],
+      "answer": 2,
+      "explanation": "Getting a commitment comes first: it makes the learner reason and shows you their thinking before you teach.",
+      "source": "[Teaching and precepting](#/career/teaching)"
+    },
+    {
+      "id": "teach-feedback",
+      "topic": "Teaching",
+      "stem": "After a clinic session, which approach to corrective feedback is best?",
+      "choices": [
+        "Give it in front of the patient so it's timely",
+        "Wait until the final evaluation",
+        "Say 'good job' to keep morale up",
+        "Ask how they think it went, share one or two specific observations privately, and ask what they'll change",
+        "Send a list of all mistakes by email"
+      ],
+      "answer": 3,
+      "explanation": "Ask-tell-ask, given privately and timely, with specific behaviors, works best. The final evaluation should hold no surprises.",
+      "source": "[Teaching and precepting](#/career/teaching)"
+    },
+    {
+      "id": "teach-snapps",
+      "topic": "Teaching",
+      "stem": "A student using SNAPPS says, 'I'm not sure whether to get an ECG for this chest pain. What would you do?' Which step is this?",
+      "choices": [
+        "Probe the preceptor",
+        "Summarize",
+        "Narrow the differential",
+        "Plan management",
+        "Select an issue for learning"
+      ],
+      "answer": 0,
+      "explanation": "In the Probe step the learner asks the preceptor about uncertainties, which shows what they don't yet know.",
+      "source": "[Teaching and precepting](#/career/teaching)"
+    },
+    {
+      "id": "fell-timeline",
+      "topic": "Career",
+      "stem": "A PGY-2 wants a sports medicine fellowship. When should they have their CV, letters and personal statement ready?",
+      "choices": [
+        "By the end of PGY-2, since applications open around the start of PGY-3",
+        "In the spring of PGY-3",
+        "After residency",
+        "Whenever a program invites them",
+        "Only after passing boards"
+      ],
+      "answer": 0,
+      "explanation": "Many accredited fellowships open applications around the summer before or start of PGY-3 and match in the late fall or winter. Check the current cycle's dates.",
+      "source": "[Fellowship or practice?](#/career/fellowship)"
+    },
+    {
+      "id": "fell-ob",
+      "topic": "Career",
+      "stem": "A resident wants to do cesareans in rural practice. What's the best question to ask an obstetrics fellowship?",
+      "choices": [
+        "Is it ACGME-accredited?",
+        "How many cesareans do fellows do, and do graduates get privileges?",
+        "Does it have a research requirement?",
+        "Is it in a large city?",
+        "Does it match through the NRMP?"
+      ],
+      "answer": 1,
+      "explanation": "Obstetrics fellowships are usually not accredited, so quality varies. Case numbers and graduates' privileges tell you whether you'll get the skills you want.",
+      "source": "[Fellowship or practice?](#/career/fellowship)"
+    },
+    {
+      "id": "fell-decide",
+      "topic": "Career",
+      "stem": "Which question is most useful in deciding whether a fellowship is worth it?",
+      "choices": [
+        "Which fellowship has the best website?",
+        "Which fellowship did my friends choose?",
+        "Which is shortest?",
+        "Which pays fellows the most?",
+        "Can I get these skills or this job without a fellowship?"
+      ],
+      "answer": 4,
+      "explanation": "If the skills or job are reachable through electives, courses or on-the-job training, the extra year and its costs may not be worth it.",
+      "source": "[Fellowship or practice?](#/career/fellowship)"
+    },
+    {
+      "id": "lic-timing",
+      "topic": "Licensure",
+      "stem": "A PGY-3 will start a job in another state on August 1. When should they apply for the state medical license?",
+      "choices": [
+        "In June, after graduation",
+        "In the fall or winter of PGY-3, six to nine months before starting",
+        "After starting work",
+        "Only after the DEA registration",
+        "There's no need; the residency license transfers"
+      ],
+      "answer": 1,
+      "explanation": "Licenses can take months, and DEA, credentialing and enrollment wait on it. Start six to nine months ahead.",
+      "source": "[Boards, licensure, DEA and credentialing](#/career/licensure)"
+    },
+    {
+      "id": "lic-bup",
+      "topic": "Licensure",
+      "stem": "A new graduate wants to prescribe buprenorphine for opioid use disorder. What do they need?",
+      "choices": [
+        "An X-waiver",
+        "Addiction medicine board certification",
+        "A separate federal buprenorphine license",
+        "A standard DEA registration that includes Schedule III, used as state law allows",
+        "Approval from each patient's insurer first"
+      ],
+      "answer": 3,
+      "explanation": "The X-waiver was eliminated in 2023. A standard DEA registration with Schedule III authority allows buprenorphine prescribing for OUD, within state law.",
+      "source": "[Boards, licensure, DEA and credentialing](#/career/licensure)"
+    },
+    {
+      "id": "lic-enroll",
+      "topic": "Licensure",
+      "stem": "A new attending sees patients for six weeks before their insurer enrollment is complete. What is the likely consequence?",
+      "choices": [
+        "Some of those visits may not be paid",
+        "Their license is suspended",
+        "Their DEA registration is revoked",
+        "Nothing; enrollment is backdated in every case",
+        "They must repeat credentialing"
+      ],
+      "answer": 0,
+      "explanation": "Billing before enrollment can mean unpaid visits. Ask employers how they handle the enrollment lag and whether it affects pay.",
+      "source": "[Boards, licensure, DEA and credentialing](#/career/licensure)"
+    },
+    {
+      "id": "pm-rural",
+      "topic": "Practice models",
+      "stem": "A resident wants to keep obstetrics and procedures, likes small towns and has large federal loans. Which setting fits best?",
+      "choices": [
+        "Urgent care",
+        "Hospitalist",
+        "Rural practice, possibly with a critical access hospital",
+        "Telehealth only",
+        "Academic research position with no clinic"
+      ],
+      "answer": 2,
+      "explanation": "Rural practice offers full scope, and many rural sites qualify for NHSC or state loan repayment.",
+      "source": "[Practice models](#/career/practice-models)"
+    },
+    {
+      "id": "pm-dpc",
+      "topic": "Practice models",
+      "stem": "A resident wants to run their own practice with long visits and little insurance billing, but has no business experience. What's a sensible first step?",
+      "choices": [
+        "Open a solo DPC practice the week after graduation with a large loan",
+        "Take a hospitalist job and never revisit the idea",
+        "Avoid DPC entirely",
+        "Choose locums permanently",
+        "Work in or join an existing DPC or independent practice first, then plan their own"
+      ],
+      "answer": 4,
+      "explanation": "DPC has start-up costs and slow panel growth. Learning the business inside an existing practice lowers the risk.",
+      "source": "[Practice models](#/career/practice-models)"
+    },
+    {
+      "id": "pm-fqhc",
+      "topic": "Practice models",
+      "stem": "A physician taking an FQHC job has large federal student loans. Which programs may help?",
+      "choices": [
+        "None; FQHCs don't qualify",
+        "NHSC loan repayment if the site is approved, and PSLF for federal loans with a nonprofit or government employer",
+        "Only private refinancing",
+        "Conrad 30, for any physician",
+        "Medicare enrollment"
+      ],
+      "answer": 1,
+      "explanation": "Many FQHCs are NHSC-approved sites and nonprofit employers. Check current program rules before counting on them.",
+      "source": "[Practice models](#/career/practice-models)"
+    },
+    {
+      "id": "lead-ask",
+      "topic": "Leadership",
+      "stem": "You want your medical assistant to room patients with diabetes with their shoes and socks off. What's the best way to ask?",
+      "choices": [
+        "Explain what you need and why: so you can do the foot exam at every visit",
+        "Complain to the practice manager",
+        "Take their shoes off yourself and say nothing",
+        "Post an anonymous note in the break room",
+        "Wait for them to notice"
+      ],
+      "answer": 0,
+      "explanation": "Saying what you need and why gets better results than frustration, and it teaches the team the reason.",
+      "source": "[Leading a team and finishing your mentorship](#/career/leadership)"
+    },
+    {
+      "id": "lead-handoff",
+      "topic": "Leadership",
+      "stem": "On January 20, your PGY-1 mentee hasn't submitted to the IRB and hasn't confirmed the data source. Your mentorship ends February 1. What should you do?",
+      "choices": [
+        "Nothing; it's their project",
+        "Submit the IRB application yourself",
+        "Tell them to start a new project",
+        "Agree on dated steps before February 1 and tell the Director of Research now",
+        "Extend your mentorship into PGY-2 without telling anyone"
+      ],
+      "answer": 3,
+      "explanation": "Raise at-risk milestones early with the Director of Research, and leave the mentee with clear, dated next steps.",
+      "source": "[Leading a team and finishing your mentorship](#/career/leadership)"
+    },
+    {
+      "id": "lead-credit",
+      "topic": "Leadership",
+      "stem": "A nurse catches a medication dosing error before it reaches a patient. What's the best way to give credit?",
+      "choices": [
+        "Say nothing, since it's their job",
+        "Mention it only in their annual review",
+        "Thank them in front of the team and tell their supervisor",
+        "Thank them privately and ask them not to mention it",
+        "Report the near miss but leave out who caught it"
+      ],
+      "answer": 2,
+      "explanation": "Give praise in public and corrections in private. Telling a supervisor about good work matters. Near misses should also be reported through the safety process.",
+      "source": "[Leading a team and finishing your mentorship](#/career/leadership)"
+    },
+    {
+      "id": "bill-mdm",
+      "topic": "Billing",
+      "stem": "An established patient comes for follow-up of two stable chronic conditions. You review labs and refill two prescriptions. Total time is 15 minutes. Which level fits best?",
+      "choices": [
+        "99212",
+        "99213",
+        "99215",
+        "99214",
+        "99211"
+      ],
+      "answer": 3,
+      "explanation": "Two stable chronic illnesses are moderate problems and prescription drug management is moderate risk. Two of three elements are moderate, so 99214 by MDM, whatever the time.",
+      "source": "[Billing, coding and RVUs](#/career/billing)"
+    },
+    {
+      "id": "bill-time",
+      "topic": "Billing",
+      "stem": "A visit has low-complexity MDM, but you spent 32 minutes total on the date of the visit reviewing outside records, seeing the patient, coordinating care and documenting. Which is right?",
+      "choices": [
+        "99213, because MDM is low and time can't be used",
+        "99214 by time, if the total time is documented",
+        "99215, because over 30 minutes",
+        "99212",
+        "Time can only be used for new patients"
+      ],
+      "answer": 1,
+      "explanation": "You can choose the level by MDM or by total time on the date of the visit, whichever is better supported. Thirty minutes or more meets 99214 for an established patient; document the time. Check current CPT thresholds.",
+      "source": "[Billing, coding and RVUs](#/career/billing)"
+    },
+    {
+      "id": "bill-clone",
+      "topic": "Billing",
+      "stem": "A colleague copies the full exam and plan from the last visit into every note to save time. What's the main problem?",
+      "choices": [
+        "It makes notes too short",
+        "Coders prefer it",
+        "It's required for 99215",
+        "Nothing, if the patient is stable",
+        "It's a compliance risk: notes must show what was actually done and decided at this visit"
+      ],
+      "answer": 4,
+      "explanation": "Cloned notes are a common audit finding. Document what you did and decided at each visit.",
+      "source": "[Billing, coding and RVUs](#/career/billing)"
     }
   ]
 }

@@ -1,7 +1,6 @@
 # The IRB, QI and protecting data
 
-**Track:** Research
-
+**Track:** Research  ·  **PGY-1**
 Before you touch a single chart, your project needs the right review. In this session you'll learn how to tell research from QI, what the IRB needs, and how to keep your data safe.
 
 ## What you'll be able to do

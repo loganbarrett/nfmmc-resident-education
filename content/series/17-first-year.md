@@ -1,7 +1,6 @@
 # Your first year in practice
 
-**Track:** Career
-
+**Track:** Career  ·  **PGY-3**
 The paperwork to start work takes longer than most residents expect. This session gives you a checklist and timeline, and the money and wellbeing basics for your first year.
 
 ## What you'll be able to do

@@ -199,3 +199,11 @@ table.sessions tr.st-open td { background: #fff1f2; }
 .prose .step { display: inline-block; background: #be123c; color: #fff; border-radius: 999px; padding: 0 10px; font-size: 13px; margin-right: 6px; }
 details.answer { background: #f3f4f6; border-radius: 6px; padding: 8px 14px; margin: 10px 0 18px; }
 details.answer summary { font-weight: 600; }
+
+/* PGY year picker and tabs */
+.year-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+.year-pick > span { font-weight: 600; }
+.yr { display: inline-block; font: inherit; font-size: 13px; font-weight: 600; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; }
+.yr.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.yr-tabs { display: inline-flex; gap: 6px; margin-left: 10px; vertical-align: middle; }
+.yr-tabs .yr { font-size: 12px; padding: 1px 9px; }

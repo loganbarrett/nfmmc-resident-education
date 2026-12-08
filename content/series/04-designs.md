@@ -1,7 +1,6 @@
 # Study designs: choosing yours
 
-**Track:** Research
-
+**Track:** Research  ·  **PGY-1**
 The design decides what your results can claim. In this session you'll choose the simplest design that answers your question, and name its main weakness before a reviewer does.
 
 ## What you'll be able to do

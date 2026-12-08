@@ -1,7 +1,6 @@
 # Contracts and compensation
 
-**Track:** Career
-
+**Track:** Career  ·  **PGY-3**
 Your first contract shapes your pay, your hours and how easily you can leave. This session walks through the parts that matter most and the questions to ask before you sign.
 
 ## What you'll be able to do

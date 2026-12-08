@@ -1,7 +1,6 @@
 # Interviewing and negotiating
 
-**Track:** Career
-
+**Track:** Career  ·  **PGY-3**
 A job interview runs both ways: they decide about you, and you find out what the job is really like. This session prepares you for both, and for negotiating the offer.
 
 ## What you'll be able to do

@@ -1,8 +1,9 @@
 # Statistics I: describing data and choosing a test
 
-**Track:** Research
-
+**Track:** Research  ·  **PGY-1**
 You don't need to run the analysis alone, but you do need a plan before you collect data. This session covers describing your variables and choosing the right test.
+
+> **Milestone:** your project design and research plan are due to the Director of Research by December 1.
 
 ## What you'll be able to do
 

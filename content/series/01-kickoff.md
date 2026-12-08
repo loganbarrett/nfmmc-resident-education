@@ -1,6 +1,6 @@
 # Kickoff: the year ahead
 
-**Track:** Research · Career
+**Track:** Research · Career  ·  **All years**
 
 This first session sets up your year. You'll see how the series works, choose a starting idea for your scholarly project, and write down the career questions you want answered by May.
 
@@ -35,6 +35,14 @@ Write one question about life after residency you want answered this year. Examp
 ### Set up the portal
 
 Sign in to the portal and check three things: your profile, your CITI and HIPAA training dates under **My Scholarly Portfolio**, and whether you have a mentor listed.
+
+### Your year's milestones
+
+Open [Research milestones](#/research/milestones) and check where you stand:
+
+- **PGY-1:** mentor matched (Aug 1)? CITI done (Sept 1)?
+- **PGY-2:** data collection started (Sept 1)?
+- **PGY-3:** mentee matched (Aug 1)? Which dissemination route will you take?
 
 ## 3. Check in (about 10 minutes)
 

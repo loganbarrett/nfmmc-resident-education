@@ -1,7 +1,6 @@
 # Judging AI tools and products
 
-**Track:** AI · Career
-
+**Track:** AI · Career  ·  **PGY-3**
 Every employer you interview with will be buying or using AI. Judging these tools well makes you a safer doctor and a more useful colleague. This session shows you how.
 
 ## What you'll be able to do

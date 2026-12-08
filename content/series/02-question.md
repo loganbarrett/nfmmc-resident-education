@@ -1,8 +1,9 @@
 # Asking an answerable question
 
-**Track:** Research
-
+**Track:** Research  ·  **PGY-1**
 Most stalled projects stall because the question was too big. In this session you'll turn your clinic puzzle into a question that tells you exactly what data to collect.
+
+> **Milestone:** CITI research training was due September 1, and you should be matched with your PGY-3 mentor. If either isn't done, tell the Director of Research now.
 
 ## What you'll be able to do
 

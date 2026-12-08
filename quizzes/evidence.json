@@ -1,0 +1,231 @@
+{
+  "title": "Reading the evidence: practice questions",
+  "intro": "Scenarios on appraising studies and using evidence in clinic.",
+  "questions": [
+    {
+      "id": "ebm-nnh",
+      "topic": "Evidence",
+      "stem": "A side effect occurs in 7% of patients on a drug and 2% on placebo. What is the number needed to harm?",
+      "choices": [
+        "5",
+        "14",
+        "20",
+        "50",
+        "100"
+      ],
+      "answer": 2,
+      "explanation": "Absolute risk increase = 7% − 2% = 5% (0.05). NNH = 1 ÷ 0.05 = 20.",
+      "source": "[Evidence at the bedside](#/evidence/bedside)"
+    },
+    {
+      "id": "ebm-sort",
+      "topic": "Evidence",
+      "stem": "A recommendation is based mainly on expert consensus and studies that measured lab values rather than patient outcomes. Under SORT, what strength is it?",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "Not graded"
+      ],
+      "answer": 2,
+      "explanation": "SORT C covers consensus, usual practice, opinion and disease-oriented evidence. A and B require patient-oriented evidence.",
+      "source": "[Evidence at the bedside](#/evidence/bedside)"
+    },
+    {
+      "id": "ebm-relative",
+      "topic": "Evidence",
+      "stem": "A drug advertisement says it \"cuts the risk of fracture by 50%\". The control group's fracture rate was 2% over 3 years. What is the absolute risk reduction?",
+      "choices": [
+        "1% over 3 years",
+        "2% over 3 years",
+        "25% over 3 years",
+        "50% over 3 years",
+        "It cannot be calculated"
+      ],
+      "answer": 0,
+      "explanation": "A 50% relative reduction of a 2% risk leaves 1%, so the ARR is 1% (NNT 100 over 3 years). Always convert relative claims to absolute numbers.",
+      "source": "[Evidence at the bedside](#/evidence/bedside)"
+    },
+    {
+      "id": "rct-nnt",
+      "topic": "Randomized trials",
+      "stem": "A trial reports that a drug reduced hip fractures from 4% to 3% over 3 years, \"a 25% reduction in risk\". How many patients must be treated for 3 years to prevent one hip fracture?",
+      "choices": [
+        "4",
+        "25",
+        "33",
+        "75",
+        "100"
+      ],
+      "answer": 4,
+      "explanation": "ARR = 4% − 3% = 1% (0.01). NNT = 1 ÷ 0.01 = 100. The 25% is the relative risk reduction, which sounds larger than the absolute benefit.",
+      "source": "[Appraising a randomized trial](#/evidence/trials)"
+    },
+    {
+      "id": "rct-ppanalysis",
+      "topic": "Randomized trials",
+      "stem": "In a trial of an exercise program, 30% of the intervention group stop attending. The authors analyze only those who completed the program and report a large benefit. What's the main concern?",
+      "choices": [
+        "Lack of allocation concealment",
+        "A per-protocol analysis that breaks randomization and probably overstates benefit",
+        "Too large a sample size",
+        "Use of a composite outcome",
+        "Lack of a CONSORT flow diagram only"
+      ],
+      "answer": 1,
+      "explanation": "People who stick with a program often differ from those who stop (healthier, more motivated). Analyzing only completers loses the balance randomization created. Intention-to-treat analysis keeps patients in their assigned groups.",
+      "source": "[Appraising a randomized trial](#/evidence/trials)"
+    },
+    {
+      "id": "rct-applicability",
+      "topic": "Randomized trials",
+      "stem": "A well-run trial shows a new diabetes drug lowers cardiovascular events. It excluded people over 75 and those with eGFR under 45. Your patient is 82 with eGFR 38. What's the best conclusion?",
+      "choices": [
+        "The trial proves the drug will help your patient",
+        "The trial is invalid because of its exclusions",
+        "The results may not apply to your patient; weigh other evidence, harms and their goals",
+        "Use the trial's NNT directly for your patient",
+        "Applicability doesn't matter if the p-value is small"
+      ],
+      "answer": 2,
+      "explanation": "Validity and applicability are separate questions. A valid trial may not apply to patients it excluded. For your patient, look for other evidence, consider harms (kidney function, falls, cost) and decide together.",
+      "source": "[Appraising a randomized trial](#/evidence/trials)"
+    },
+    {
+      "id": "obs-recall",
+      "topic": "Observational studies",
+      "stem": "A case-control study asks mothers of children with a birth defect and mothers of healthy children about medicines taken in pregnancy. Mothers of affected children report more exposures. What bias is most likely?",
+      "choices": [
+        "Healthy user effect",
+        "Loss to follow-up",
+        "Detection bias",
+        "Lead-time bias",
+        "Recall bias"
+      ],
+      "answer": 4,
+      "explanation": "People with an outcome often search their memory harder for possible causes than controls do. This recall bias is a classic problem in case-control studies that rely on self-report.",
+      "source": "[Appraising observational studies](#/evidence/observational)"
+    },
+    {
+      "id": "obs-confounder",
+      "topic": "Observational studies",
+      "stem": "A cohort study finds that people who carry lighters have higher rates of lung cancer. What best explains this?",
+      "choices": [
+        "Lighters cause lung cancer",
+        "Smoking is a confounder linked to both carrying a lighter and lung cancer",
+        "Recall bias",
+        "Reverse causation",
+        "Selection bias from loss to follow-up"
+      ],
+      "answer": 1,
+      "explanation": "Smoking is associated with carrying a lighter and independently causes lung cancer. Restriction, stratification or adjustment for smoking would make the association disappear.",
+      "source": "[Appraising observational studies](#/evidence/observational)"
+    },
+    {
+      "id": "obs-residual",
+      "topic": "Observational studies",
+      "stem": "An observational study adjusted for age, sex, BMI and smoking and found a supplement linked to lower mortality. A later randomized trial found no benefit. What's the most likely reason for the difference?",
+      "choices": [
+        "The trial used intention to treat",
+        "Residual confounding from unmeasured factors in the observational study",
+        "The observational study was too large",
+        "Randomized trials can't measure mortality",
+        "The adjustment created the benefit"
+      ],
+      "answer": 1,
+      "explanation": "You can only adjust for what you measured, and measured well. Unmeasured factors such as health habits or socioeconomic status can remain. Randomization balances unmeasured factors too.",
+      "source": "[Appraising observational studies](#/evidence/observational)"
+    },
+    {
+      "id": "dx-ppv",
+      "topic": "Diagnostic tests",
+      "stem": "A screening test with sensitivity 90% and specificity 90% is used in 1,000 people where prevalence is 1%. About what share of positive results are true positives?",
+      "choices": [
+        "About 90%",
+        "About 50%",
+        "About 99%",
+        "About 8%",
+        "About 1%"
+      ],
+      "answer": 3,
+      "explanation": "10 people have the disease: 9 test positive. 990 don't: 10% (99) test falsely positive. PPV = 9 ÷ 108, about 8%. Low prevalence makes most positives false, even with a good test.",
+      "source": "[Diagnostic tests and likelihood ratios](#/evidence/diagnostic)"
+    },
+    {
+      "id": "dx-negative",
+      "topic": "Diagnostic tests",
+      "stem": "A patient has a pretest probability of 50% for a serious condition. A test with LR− 0.2 comes back negative. About what is the posttest probability?",
+      "choices": [
+        "About 17%",
+        "About 2%",
+        "About 10%",
+        "About 40%",
+        "About 0%"
+      ],
+      "answer": 0,
+      "explanation": "Pretest odds 1.0 × 0.2 = 0.2. Probability = 0.2 ÷ 1.2, about 17%. A moderately good negative test doesn't rule out disease when the pretest probability is high.",
+      "source": "[Diagnostic tests and likelihood ratios](#/evidence/diagnostic)"
+    },
+    {
+      "id": "dx-spectrum",
+      "topic": "Diagnostic tests",
+      "stem": "A study of a new test enrolled people with obvious, advanced disease and healthy volunteers. It reports very high sensitivity and specificity. What's the main concern?",
+      "choices": [
+        "The study was too small",
+        "The test is too cheap",
+        "Spectrum bias: accuracy will probably be lower in the mixed patients you see in clinic",
+        "It should have used intention to treat",
+        "Likelihood ratios can't be calculated"
+      ],
+      "answer": 2,
+      "explanation": "Tests look better when cases are obvious and controls are clearly healthy. In clinic, patients have milder or uncertain disease and look-alike conditions. Check that the study enrolled patients like the ones you'd test.",
+      "source": "[Diagnostic tests and likelihood ratios](#/evidence/diagnostic)"
+    },
+    {
+      "id": "sr-search",
+      "topic": "Systematic reviews",
+      "stem": "A 'systematic review' of a new diabetes drug searched PubMed only, didn't register a protocol, and had one reviewer screen studies. What's the main concern?",
+      "choices": [
+        "The review is too long",
+        "Relevant studies may have been missed or selected inconsistently",
+        "It should have used a fixed-effect model",
+        "PubMed has no randomized trials",
+        "There's no concern if the result is significant"
+      ],
+      "answer": 1,
+      "explanation": "A good systematic review searches at least two databases, registers its protocol, and uses two independent screeners. Without these, studies may be missed or chosen selectively.",
+      "source": "[Systematic reviews and meta-analysis](#/evidence/systematic-reviews)"
+    },
+    {
+      "id": "sr-forest",
+      "topic": "Systematic reviews",
+      "stem": "On a forest plot of risk ratios, one study has a large square and a narrow CI. What does that tell you?",
+      "choices": [
+        "It is the oldest study",
+        "It has the highest risk of bias",
+        "Its result is not significant",
+        "It found the largest effect",
+        "It carries the most weight, usually because it is large or precise"
+      ],
+      "answer": 4,
+      "explanation": "Square size shows a study's weight in the pooled result, which mostly reflects its size and precision. A narrow CI means a precise estimate.",
+      "source": "[Systematic reviews and meta-analysis](#/evidence/systematic-reviews)"
+    },
+    {
+      "id": "sr-grade",
+      "topic": "Systematic reviews",
+      "stem": "A meta-analysis of observational studies finds a large, consistent effect with a clear dose-response gradient. How might GRADE handle this?",
+      "choices": [
+        "It must stay at very low certainty",
+        "It starts at high certainty",
+        "It starts low but may be rated up for the large effect and dose-response",
+        "It can't be graded",
+        "It's automatically moderate"
+      ],
+      "answer": 2,
+      "explanation": "Observational evidence starts at low certainty in GRADE. It can be rated up for a large effect, a dose-response gradient, or when plausible confounding would have reduced the effect.",
+      "source": "[Systematic reviews and meta-analysis](#/evidence/systematic-reviews)"
+    }
+  ]
+}

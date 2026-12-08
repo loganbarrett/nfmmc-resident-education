@@ -1,8 +1,9 @@
 # Writing and submitting your abstract
 
-**Track:** Research
-
+**Track:** Research  ·  **PGY-1**
 The abstract is what reviewers decide on, and what most people will ever read of your work. In this session you'll write yours and pick where to send it.
+
+> **Milestone:** your project abstract or proposal is due by April 1.
 
 ## What you'll be able to do
 

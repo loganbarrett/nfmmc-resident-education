@@ -1,8 +1,9 @@
 # Posters and presenting
 
-**Track:** Research
-
+**Track:** Research  ·  **PGY-2**
 A good poster is understood in 30 seconds and remembered for its one main point. In this session you'll design yours and practice explaining it.
+
+> **Milestone:** your research poster must be complete by April 15, and presented at Residency Poster Day by May 31.
 
 ## What you'll be able to do
 

@@ -1,6 +1,6 @@
 # Wrap-up and next year
 
-**Track:** Research · Career
+**Track:** Research · Career  ·  **All years**
 
 The last session of the year: decide what happens to your project, set your goals for next year, and tell us how to make the series better.
 
@@ -26,8 +26,8 @@ Ask yourself: are the results new, or useful for others? Is the sample big enoug
 
 Write three goals with a date for each: one research, one career, one personal or wellbeing goal.
 
-- PGY-1s: your project's next step and your plan for the ITE.
-- PGY-2s: your project's finish line and your job search start.
+- PGY-1s: your data collection start date (it must begin by September 1 of PGY-2) and your plan for the ITE.
+- PGY-2s: who your PGY-1 mentee will be (matched by August 1), your dissemination target for PGY-3, and your job search start.
 - PGY-3s: what happens to your project after you leave, and your start-up checklist.
 
 ## 3. Check in (about 15 minutes)

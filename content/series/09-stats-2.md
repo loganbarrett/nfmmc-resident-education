@@ -1,7 +1,6 @@
 # Statistics II: reading results
 
-**Track:** Research
-
+**Track:** Research  ·  **PGY-1**
 Papers are full of p-values, confidence intervals and relative risks. This session gives you the tools to see what the numbers actually say, and what they don't.
 
 ## What you'll be able to do

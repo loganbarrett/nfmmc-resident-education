@@ -1,0 +1,96 @@
+{
+  "title": "Quality improvement: practice questions",
+  "intro": "Scenarios on QI aims, measures, PDSA cycles and run charts.",
+  "questions": [
+    {
+      "id": "qi-measure-type",
+      "topic": "Quality improvement",
+      "stem": "A clinic tests a new standing order so nurses give flu vaccines at rooming. The team tracks the percentage of eligible visits where a vaccine was given. This is best described as:",
+      "choices": [
+        "An outcome measure",
+        "A balancing measure",
+        "A process measure",
+        "A structure measure",
+        "A confounder"
+      ],
+      "answer": 2,
+      "explanation": "It tracks whether the new process is happening. An outcome measure would be about patients (for example, flu-related visits); a balancing measure would check for harm elsewhere, such as rooming time.",
+      "source": "[Introduction to quality improvement](#/qi/intro)"
+    },
+    {
+      "id": "qi-run-chart",
+      "topic": "Quality improvement",
+      "stem": "A team plots weekly screening rates on a run chart. One week after a change the rate jumps, then falls back. What is the best conclusion?",
+      "choices": [
+        "The change worked",
+        "The change failed and should be abandoned",
+        "The data should be thrown out",
+        "One point isn't evidence of change; look for a sustained run on one side of the median",
+        "A randomized trial is required"
+      ],
+      "answer": 3,
+      "explanation": "Run charts show change as a pattern over time, such as a run of points on one side of the median, not a single good week.",
+      "source": "[Introduction to quality improvement](#/qi/intro)"
+    },
+    {
+      "id": "qi-vs-research",
+      "topic": "Quality improvement",
+      "stem": "Which feature most suggests a project is QI rather than research?",
+      "choices": [
+        "It aims to improve care in this clinic using small tested changes",
+        "It follows a fixed protocol that cannot change",
+        "Some patients get a different treatment by random assignment",
+        "It is designed to produce generalizable knowledge",
+        "It requires written consent from every participant"
+      ],
+      "answer": 0,
+      "explanation": "QI aims to improve local care through PDSA cycles and adjusts as it goes. Fixed protocols, randomization and generalizable aims point toward research. The IRB office makes the final call.",
+      "source": "[Introduction to quality improvement](#/qi/intro)"
+    },
+    {
+      "id": "pdsa-small",
+      "topic": "QI methods",
+      "stem": "A resident wants to test a new pre-visit checklist for depression screening. Which first PDSA cycle is best?",
+      "choices": [
+        "Roll it out to the whole clinic for three months",
+        "Wait until the electronic health record can be changed",
+        "Test it with one medical assistant for one half-day session, with a written prediction",
+        "Survey every patient about it first",
+        "Apply for IRB approval for a randomized trial"
+      ],
+      "answer": 2,
+      "explanation": "Small tests of change (one person, one session, a few patients) are cheap to fail and quick to learn from. Scale up after it works, then test under different conditions.",
+      "source": "[QI methods: PDSA cycles and run charts](#/qi/pdsa)"
+    },
+    {
+      "id": "pdsa-trend",
+      "topic": "QI methods",
+      "stem": "A weekly run chart shows 4, 5, 5, 6, 7, 8 percent no-show reduction after a reminder change (the two 5s are consecutive). How many points form the trend, and is it a signal?",
+      "choices": [
+        "5 points, which meets the trend rule",
+        "6 points, which meets the trend rule",
+        "4 points, not a signal",
+        "There's no trend rule on run charts",
+        "A trend needs 10 points"
+      ],
+      "answer": 0,
+      "explanation": "A trend is 5 or more points in a row all going up or all going down. Repeated equal values count once, so 4, 5, 5, 6, 7, 8 gives 5 rising points: a signal.",
+      "source": "[QI methods: PDSA cycles and run charts](#/qi/pdsa)"
+    },
+    {
+      "id": "pdsa-astro",
+      "topic": "QI methods",
+      "stem": "A run chart of weekly flu vaccination rates hovers between 30% and 40%, then one week shows 95% before returning to 35%. What's the best first step?",
+      "choices": [
+        "Celebrate the improvement and stop the project",
+        "Treat it as an astronomical point and look for a cause, including a data error",
+        "Recalculate the median without telling the team",
+        "Call it a shift",
+        "Ignore it because it's only one point"
+      ],
+      "answer": 1,
+      "explanation": "An astronomical point is one value obviously different from the rest. It signals a special cause, which may be a real event or a data error (a wrong denominator, for example). Investigate before acting.",
+      "source": "[QI methods: PDSA cycles and run charts](#/qi/pdsa)"
+    }
+  ]
+}

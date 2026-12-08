@@ -6,7 +6,13 @@
       "id": "design-casecontrol",
       "topic": "Study design",
       "stem": "A resident finds 40 patients with a rare adverse drug reaction and 160 similar patients without it, then looks back at which medications each group had taken. What kind of study is this?",
-      "choices": ["Prospective cohort study", "Case-control study", "Cross-sectional study", "Randomized controlled trial", "Case series"],
+      "choices": [
+        "Prospective cohort study",
+        "Case-control study",
+        "Cross-sectional study",
+        "Randomized controlled trial",
+        "Case series"
+      ],
       "answer": 1,
       "explanation": "Starting from the outcome (cases with the reaction, controls without) and looking back at exposures is a case-control design. It suits rare outcomes, and it gives an odds ratio.",
       "source": "[Study designs](#/research/designs)"
@@ -15,7 +21,13 @@
       "id": "measure-or",
       "topic": "Study design",
       "stem": "Which measure of association is the right one to report from a case-control study?",
-      "choices": ["Relative risk", "Odds ratio", "Incidence rate", "Number needed to treat", "Prevalence"],
+      "choices": [
+        "Relative risk",
+        "Odds ratio",
+        "Incidence rate",
+        "Number needed to treat",
+        "Prevalence"
+      ],
       "answer": 1,
       "explanation": "Because the investigator chooses how many cases and controls to include, the true risk in each group can't be calculated. The odds ratio is the right measure.",
       "source": "[Study designs](#/research/designs)"
@@ -24,7 +36,13 @@
       "id": "confounding",
       "topic": "Study design",
       "stem": "A study finds that coffee drinkers have more lung cancer. Coffee drinkers in the study are also more likely to smoke. Smoking here is best described as:",
-      "choices": ["Selection bias", "A confounder", "Recall bias", "An effect modifier", "Random error"],
+      "choices": [
+        "Selection bias",
+        "A confounder",
+        "Recall bias",
+        "An effect modifier",
+        "Random error"
+      ],
       "answer": 1,
       "explanation": "Smoking is linked to both the exposure (coffee) and the outcome (lung cancer) and is not on the causal path between them, so it confounds the association.",
       "source": "[Study designs](#/research/designs)"
@@ -33,7 +51,13 @@
       "id": "nnt",
       "topic": "Statistics",
       "stem": "In a trial, a stroke occurs in 8% of the control group and 6% of the treated group over 5 years. What is the number needed to treat to prevent one stroke over 5 years?",
-      "choices": ["2", "13", "25", "50", "75"],
+      "choices": [
+        "2",
+        "13",
+        "25",
+        "50",
+        "75"
+      ],
       "answer": 3,
       "explanation": "Absolute risk reduction = 8% − 6% = 2% = 0.02. NNT = 1 ÷ 0.02 = 50. (The relative risk reduction is 25%, which sounds far more impressive.)",
       "source": "[Statistics you will actually use](#/research/stats)"
@@ -42,7 +66,13 @@
       "id": "sens",
       "topic": "Statistics",
       "stem": "A new test is positive in 90 of 100 people who have the disease and negative in 160 of 200 people who don't. What is its sensitivity?",
-      "choices": ["45%", "80%", "90%", "69%", "64%"],
+      "choices": [
+        "45%",
+        "80%",
+        "90%",
+        "69%",
+        "64%"
+      ],
       "answer": 2,
       "explanation": "Sensitivity = true positives ÷ everyone with the disease = 90 ÷ 100 = 90%. Specificity is 160 ÷ 200 = 80%.",
       "source": "[Statistics you will actually use](#/research/stats)"
@@ -51,7 +81,13 @@
       "id": "ppv-prev",
       "topic": "Statistics",
       "stem": "If the same test is used in a population where the disease is much more common, what happens?",
-      "choices": ["Sensitivity rises", "Specificity falls", "Positive predictive value rises", "Negative predictive value rises", "Nothing changes"],
+      "choices": [
+        "Sensitivity rises",
+        "Specificity falls",
+        "Positive predictive value rises",
+        "Negative predictive value rises",
+        "Nothing changes"
+      ],
       "answer": 2,
       "explanation": "Sensitivity and specificity belong to the test and don't change with prevalence. Predictive values do: higher prevalence raises the positive predictive value and lowers the negative predictive value.",
       "source": "[Statistics you will actually use](#/research/stats)"
@@ -60,7 +96,13 @@
       "id": "pvalue",
       "topic": "Statistics",
       "stem": "A study reports p = 0.03 for a difference in blood pressure between two groups. Which statement is correct?",
-      "choices": ["There is a 3% chance the treatment doesn't work", "There is a 97% chance the result is true", "If there were truly no difference, results at least this extreme would occur about 3% of the time", "The difference is large enough to matter clinically", "The study had 97% power"],
+      "choices": [
+        "There is a 3% chance the treatment doesn't work",
+        "There is a 97% chance the result is true",
+        "If there were truly no difference, results at least this extreme would occur about 3% of the time",
+        "The difference is large enough to matter clinically",
+        "The study had 97% power"
+      ],
       "answer": 2,
       "explanation": "A p-value is the probability of data at least this extreme if the null hypothesis were true. It says nothing directly about the size or importance of the effect; look at the effect size and its confidence interval for that.",
       "source": "[Statistics you will actually use](#/research/stats)"
@@ -69,7 +111,13 @@
       "id": "ci",
       "topic": "Statistics",
       "stem": "A trial reports a relative risk of 0.85 with a 95% confidence interval of 0.70 to 1.04. What can you conclude?",
-      "choices": ["The treatment significantly reduced risk", "The treatment significantly increased risk", "The result is not statistically significant at the 0.05 level", "The study is invalid", "The NNT is 15"],
+      "choices": [
+        "The treatment significantly reduced risk",
+        "The treatment significantly increased risk",
+        "The result is not statistically significant at the 0.05 level",
+        "The study is invalid",
+        "The NNT is 15"
+      ],
       "answer": 2,
       "explanation": "The interval for a ratio includes 1 (no effect), so the result is not significant at p < 0.05. The data are compatible with anything from a 30% reduction to a 4% increase.",
       "source": "[Statistics you will actually use](#/research/stats)"
@@ -78,7 +126,13 @@
       "id": "test-choice",
       "topic": "Statistics",
       "stem": "You want to compare the proportion of patients with controlled blood pressure (yes or no) between two clinics, with about 150 patients in each. Which test fits?",
-      "choices": ["Paired t-test", "Chi-square test", "ANOVA", "Pearson correlation", "Mann-Whitney U"],
+      "choices": [
+        "Paired t-test",
+        "Chi-square test",
+        "ANOVA",
+        "Pearson correlation",
+        "Mann-Whitney U"
+      ],
       "answer": 1,
       "explanation": "Comparing proportions between two independent groups with reasonable counts calls for a chi-square test (Fisher's exact test if expected counts are small).",
       "source": "[Statistics you will actually use](#/research/stats)"
@@ -87,7 +141,13 @@
       "id": "irb-chart",
       "topic": "IRB",
       "stem": "A resident wants to review 200 charts of patients with diabetes from the past two years and present the results at a state meeting. What should happen first?",
-      "choices": ["Nothing; chart reviews never need IRB review", "Start collecting data and submit to the IRB before the meeting", "Submit to the IRB through the portal and wait for its decision before looking at any charts", "Get verbal permission from each patient", "Ask the medical records department to approve it"],
+      "choices": [
+        "Nothing; chart reviews never need IRB review",
+        "Start collecting data and submit to the IRB before the meeting",
+        "Submit to the IRB through the portal and wait for its decision before looking at any charts",
+        "Get verbal permission from each patient",
+        "Ask the medical records department to approve it"
+      ],
       "answer": 2,
       "explanation": "A chart review meant to produce generalizable knowledge uses identifiable health information and needs IRB review before any data is collected. The IRB decides the level of review and whether consent can be waived; you don't decide that yourself.",
       "source": "[Research, QI and the IRB](#/research/irb)"
@@ -96,7 +156,13 @@
       "id": "pico",
       "topic": "Asking the question",
       "stem": "In the question \"In adults with knee osteoarthritis, does a home exercise program, compared with usual care, reduce pain at 12 weeks?\", what is the C?",
-      "choices": ["Adults with knee osteoarthritis", "A home exercise program", "Usual care", "Pain at 12 weeks", "12 weeks"],
+      "choices": [
+        "Adults with knee osteoarthritis",
+        "A home exercise program",
+        "Usual care",
+        "Pain at 12 weeks",
+        "12 weeks"
+      ],
       "answer": 2,
       "explanation": "P = adults with knee osteoarthritis, I = the home exercise program, C = usual care, O = pain at 12 weeks.",
       "source": "[Asking an answerable question](#/research/question)"
@@ -105,10 +171,646 @@
       "id": "guideline",
       "topic": "Publishing",
       "stem": "You are writing up a quality improvement project for a journal. Which reporting guideline should you follow?",
-      "choices": ["CONSORT", "STROBE", "SQUIRE", "CARE", "PRISMA"],
+      "choices": [
+        "CONSORT",
+        "STROBE",
+        "SQUIRE",
+        "CARE",
+        "PRISMA"
+      ],
       "answer": 2,
       "explanation": "SQUIRE is for quality improvement reports. CONSORT is for trials, STROBE for observational studies, CARE for case reports and PRISMA for systematic reviews.",
       "source": "[Abstracts, posters and publishing](#/research/present)"
+    },
+    {
+      "id": "plan-two-questions",
+      "topic": "Research plan",
+      "stem": "A resident's plan states the question: \"Are patients with diabetes in our clinic getting good care, and does telehealth help?\" What is the main problem?",
+      "choices": [
+        "The population is too small",
+        "It is two questions in one, so the primary aim is unclear",
+        "Diabetes is not a suitable topic",
+        "It should be a randomized trial",
+        "It lacks a reference list"
+      ],
+      "answer": 1,
+      "explanation": "A plan needs one primary question that drives one primary aim. This sentence asks about overall care quality and about telehealth, which need different designs and outcomes. Pick one.",
+      "source": "[Writing a research plan](#/research/research-plan)"
+    },
+    {
+      "id": "plan-analysis-aim",
+      "topic": "Research plan",
+      "stem": "A resident's primary aim is to estimate what proportion of adults with asthma in the clinic have an action plan documented. Which analysis matches that aim?",
+      "choices": [
+        "Logistic regression with five predictors",
+        "A paired t-test",
+        "Kruskal-Wallis test",
+        "Count and percentage with a 95% confidence interval",
+        "Correlation coefficient"
+      ],
+      "answer": 3,
+      "explanation": "A descriptive aim (\"what proportion\") is answered with counts, percentages and a confidence interval. Comparison or association aims need tests or regression.",
+      "source": "[Writing a research plan](#/research/research-plan)"
+    },
+    {
+      "id": "plan-timeline",
+      "topic": "Research plan",
+      "stem": "Working backward from the program milestones, which step should a PGY-1 schedule for the spring of PGY-1?",
+      "choices": [
+        "Submitting to the IRB so approval is in place before data collection begins by September 1 of PGY-2",
+        "Presenting at Poster Day",
+        "Completing data collection",
+        "Submitting the final poster",
+        "Matching with a PGY-1 mentee"
+      ],
+      "answer": 0,
+      "explanation": "Data collection must begin by September 1 of PGY-2, and review takes time. Submitting in the spring of PGY-1 leaves room for reviewer questions.",
+      "source": "[Writing a research plan](#/research/research-plan)"
+    },
+    {
+      "id": "case-teaching-point",
+      "topic": "Case reports",
+      "stem": "A resident wants to write up an adult with typical community-acquired pneumonia who improved on standard antibiotics. What is the best advice?",
+      "choices": [
+        "Write it up using the CARE checklist",
+        "Submit it as a systematic review",
+        "Write it up only if the patient consents",
+        "Add two more patients to make a series",
+        "It has no clear teaching point, so it isn't a good case report"
+      ],
+      "answer": 4,
+      "explanation": "A case report needs something others can learn: an unusual presentation, a rare adverse effect or a diagnostic trap. A typical case with a typical course has no teaching point.",
+      "source": "[Case reports and literature reviews](#/research/case-reports)"
+    },
+    {
+      "id": "case-identifiers",
+      "topic": "Case reports",
+      "stem": "A resident has written consent for a case report about a rare skin finding. The draft includes the admission date, the patient's uncommon job and a photo showing a tattoo. What should they do?",
+      "choices": [
+        "Nothing, since consent was given",
+        "Remove only the patient's name",
+        "Remove or generalize details that could identify the patient, including exact dates, the job and the tattoo",
+        "Submit it to the IRB as a full-board study",
+        "Replace the photo with a drawing but keep the dates"
+      ],
+      "answer": 2,
+      "explanation": "Consent doesn't remove the duty to de-identify. Strip HIPAA identifiers and anything else that could point to the patient, such as rare occupations, exact dates and tattoos.",
+      "source": "[Case reports and literature reviews](#/research/case-reports)"
+    },
+    {
+      "id": "review-type",
+      "topic": "Literature reviews",
+      "stem": "A PGY-1 wants to answer a focused PICO question by finding every eligible trial, with two reviewers screening and a registered protocol. Which type of review is this, and which guideline applies?",
+      "choices": [
+        "Systematic review; PRISMA 2020",
+        "Narrative review; SANRA",
+        "Scoping review; PRISMA-ScR",
+        "Case series; CARE",
+        "Cohort study; STROBE"
+      ],
+      "answer": 0,
+      "explanation": "A focused question, a reproducible search, two reviewers and registration (for example in PROSPERO) define a systematic review, reported with PRISMA 2020. It needs a team and a long runway.",
+      "source": "[Case reports and literature reviews](#/research/case-reports)"
+    },
+    {
+      "id": "survey-leading",
+      "topic": "Surveys",
+      "stem": "A draft patient survey asks: \"How much did you enjoy our new online portal?\" What is the main problem?",
+      "choices": [
+        "It is double-barreled",
+        "It is leading",
+        "It has overlapping choices",
+        "It uses a validated instrument",
+        "It has no time frame"
+      ],
+      "answer": 1,
+      "explanation": "It assumes the respondent enjoyed the portal. A neutral version is \"How would you rate the new online portal?\"",
+      "source": "[Survey research](#/research/surveys)"
+    },
+    {
+      "id": "survey-nonresponse",
+      "topic": "Surveys",
+      "stem": "A survey of all residents in a program gets a 35% response rate. What matters most when judging the results?",
+      "choices": [
+        "Whether the rate reached 60%",
+        "Whether the survey used color",
+        "The number of questions",
+        "Whether responders likely differ from non-responders",
+        "Whether it was sent on a Monday"
+      ],
+      "answer": 3,
+      "explanation": "There's no magic cutoff. The risk is nonresponse bias: if the people who answered differ from those who didn't, the results may not represent the group. Report the rate and discuss this.",
+      "source": "[Survey research](#/research/surveys)"
+    },
+    {
+      "id": "survey-irb",
+      "topic": "Surveys",
+      "stem": "A resident plans an online survey of clinic patients about health habits, to be presented at a regional meeting. When should it go to the IRB office?",
+      "choices": [
+        "Only if more than 100 people respond",
+        "After the data are collected",
+        "Never, because surveys are always exempt",
+        "Only if it asks about mental health",
+        "Before any survey is sent"
+      ],
+      "answer": 4,
+      "explanation": "Surveys aimed at generalizable knowledge are human subjects research. Many are exempt, but the IRB office makes that call, and it has to happen before data collection.",
+      "source": "[Survey research](#/research/surveys)"
+    },
+    {
+      "id": "ready-kappa",
+      "topic": "Data collection",
+      "stem": "Two residents abstract the same 10 charts to check that they code \"smoker\" the same way. Which statistic measures their agreement beyond chance?",
+      "choices": [
+        "Pearson correlation",
+        "Odds ratio",
+        "Chi-square",
+        "Number needed to treat",
+        "Cohen's kappa"
+      ],
+      "answer": 4,
+      "explanation": "Cohen's kappa measures agreement between two raters on categories, adjusted for agreement expected by chance. Disagreements show which definitions need work.",
+      "source": "[Getting ready for PGY-2: from plan to data](#/research/getting-ready)"
+    },
+    {
+      "id": "ready-missing",
+      "topic": "Data collection",
+      "stem": "In a draft dataset, missing blood pressures appear as blanks in some rows and as \"N/A\" or \"?\" in others. What is the best fix?",
+      "choices": [
+        "Delete rows with missing data",
+        "Fill missing values with the average",
+        "Choose one code for missing data and use it every time",
+        "Leave it; software will sort it out",
+        "Replace them with zeros"
+      ],
+      "answer": 2,
+      "explanation": "Inconsistent missing codes cause analysis errors. Decide in the data dictionary how missing data are coded and apply it consistently.",
+      "source": "[Getting ready for PGY-2: from plan to data](#/research/getting-ready)"
+    },
+    {
+      "id": "ready-timeline",
+      "topic": "Data collection",
+      "stem": "It is mid-April of PGY-1. A resident's protocol is final but not yet submitted to the IRB. What is the most useful next step?",
+      "choices": [
+        "Start collecting data from charts now to save time",
+        "Build and pilot the data collection form, then submit to the IRB through the portal",
+        "Wait until PGY-2 begins to submit",
+        "Present the project at Poster Day",
+        "Skip the pilot to meet the deadline"
+      ],
+      "answer": 1,
+      "explanation": "Data collection can't start before approval (or confirmation of the QI route). Building and piloting the form, then submitting in the spring, leaves time for reviewer questions before September 1 of PGY-2.",
+      "source": "[Getting ready for PGY-2: from plan to data](#/research/getting-ready)"
+    },
+    {
+      "id": "datacol-kappa",
+      "topic": "Data collection",
+      "stem": "Two residents independently abstract the same 30 charts for \"statin prescribed\" and agree on 27. A colleague says 90% agreement proves the rules are clear. What is the best next step?",
+      "choices": [
+        "Accept 90% agreement as proof of reliability",
+        "Have one resident abstract all remaining charts alone",
+        "Calculate Cohen's kappa, review the 3 disagreements and sharpen the rule",
+        "Drop the statin variable from the study",
+        "Average the two residents' answers for each chart"
+      ],
+      "answer": 2,
+      "explanation": "Percent agreement can look high just by chance, especially when most answers are the same. Kappa corrects for chance agreement. Reviewing the disagreements and refining the rule is how abstraction gets more consistent.",
+      "source": "[Collecting your data](#/research/data-collection)"
+    },
+    {
+      "id": "datacol-storage",
+      "topic": "Data collection",
+      "stem": "A resident wants to work on study data at home. Which option is acceptable?",
+      "choices": [
+        "Email the spreadsheet to a personal email account",
+        "Copy the file to a personal USB drive",
+        "Upload it to a free consumer cloud account",
+        "Paste it into a public AI tool to clean it",
+        "Use an institution-approved, access-restricted location with a study ID instead of the MRN"
+      ],
+      "answer": 4,
+      "explanation": "Study data belong only in locations your institution approves, with identifiers replaced by a study ID and the linking key kept separately. Personal email, USB drives, consumer cloud accounts and public AI tools are not approved places for patient data.",
+      "source": "[Collecting your data](#/research/data-collection)"
+    },
+    {
+      "id": "datacol-target",
+      "topic": "Data collection",
+      "stem": "A resident needs 260 charts and has 20 weeks left before the February 1 deadline. After 6 weeks they have abstracted 40. What is the most useful response?",
+      "choices": [
+        "Wait until January and catch up then",
+        "Work out the new weekly target, tell the mentor and Director of Research, and agree on a plan or smaller scope",
+        "Quietly lower the sample size without telling anyone",
+        "Stop the inter-rater checks to save time",
+        "Add more variables to make the project more interesting"
+      ],
+      "answer": 1,
+      "explanation": "220 charts in 14 weeks is about 16 a week, up from the original 13. Falling behind is common; saying so early lets your mentor and the Director of Research help, by adding time, another abstractor or a smaller scope.",
+      "source": "[Collecting your data](#/research/data-collection)"
+    },
+    {
+      "id": "datamgmt-tidy",
+      "topic": "Data management",
+      "stem": "A resident's spreadsheet has a column \"Eye exam\" with entries like \"yes\", \"Y\", \"done 2025\", \"referred\" and blank cells. What is the best fix?",
+      "choices": [
+        "Leave it as free text and sort it out at analysis",
+        "Color-code the cells by meaning",
+        "Delete the column",
+        "Recode it to defined values in the codebook (for example 0 none, 1 referred, 2 completed, 9 not documented)",
+        "Merge the cells for patients with the same answer"
+      ],
+      "answer": 3,
+      "explanation": "Categories should be coded consistently with defined values recorded in the codebook, with \"not documented\" kept separate from \"no\". Free text and colors make analysis slow and error-prone.",
+      "source": "[Managing your data: REDCap and spreadsheets](#/research/data-management)"
+    },
+    {
+      "id": "datamgmt-limited",
+      "topic": "Data management",
+      "stem": "A resident needs exact visit dates and ZIP codes for an analysis of travel distance. Which approach fits?",
+      "choices": [
+        "A limited data set under a data use agreement, as the IRB allows",
+        "Safe Harbor de-identification, which keeps full dates",
+        "Using MRNs instead of study IDs",
+        "Storing the data on a personal laptop",
+        "Removing all dates and ZIP codes and estimating distance"
+      ],
+      "answer": 0,
+      "explanation": "Safe Harbor removes all date elements except the year and most of the ZIP code. A limited data set may keep dates, city and ZIP code but needs a data use agreement. The IRB decides what you may use.",
+      "source": "[Managing your data: REDCap and spreadsheets](#/research/data-management)"
+    },
+    {
+      "id": "datamgmt-redcap",
+      "topic": "Data management",
+      "stem": "A resident builds a REDCap form and wants the \"pack-years\" field to appear only when \"current or former smoker\" is selected, and A1c to accept only values from 4 to 20. Which features do this?",
+      "choices": [
+        "User rights and data access groups",
+        "The audit trail",
+        "The export module",
+        "Report filters",
+        "Branching logic and field validation"
+      ],
+      "answer": 4,
+      "explanation": "Branching logic shows or hides a field based on earlier answers, and field validation restricts entries to a type and range. Both prevent errors at entry, which is cheaper than cleaning them later.",
+      "source": "[Managing your data: REDCap and spreadsheets](#/research/data-management)"
+    },
+    {
+      "id": "analysis-range",
+      "topic": "Data analysis",
+      "stem": "While cleaning data, a resident finds an A1c value of 72 in one record. What should they do?",
+      "choices": [
+        "Delete the record",
+        "Change it to 7.2 without checking",
+        "Leave it; outliers are real data",
+        "Check the value against the source record, correct it on the working copy and log the change",
+        "Replace it with the average A1c"
+      ],
+      "answer": 3,
+      "explanation": "An impossible value is usually a typing error, but you correct it from the source, not by guessing. Edit only the working copy, keep the raw file untouched, and log what you changed and why.",
+      "source": "[Analyzing your data](#/research/analysis)"
+    },
+    {
+      "id": "analysis-null",
+      "topic": "Data analysis",
+      "stem": "A resident's planned primary comparison shows no significant difference (difference 4 percentage points, 95% CI −5 to 13). What should the poster report?",
+      "choices": [
+        "The primary result with its confidence interval, as planned",
+        "Only the subgroup that reached significance",
+        "A new primary outcome that was significant",
+        "Nothing; null results shouldn't be presented",
+        "The p-value alone"
+      ],
+      "answer": 0,
+      "explanation": "Report the prespecified primary result with its effect size and confidence interval, even when it's null. Switching outcomes or headlining a subgroup after seeing the data is p-hacking.",
+      "source": "[Analyzing your data](#/research/analysis)"
+    },
+    {
+      "id": "analysis-missing",
+      "topic": "Data analysis",
+      "stem": "Home blood pressure readings are missing far more often in patients followed by video visits than in person. Why might a complete-case analysis mislead?",
+      "choices": [
+        "Complete-case analysis is never acceptable",
+        "It always overstates sample size",
+        "The missing data are probably related to group and patient factors, so the remaining patients may not represent the whole group",
+        "It uses imputation without telling the reader",
+        "Missing data only matter in randomized trials"
+      ],
+      "answer": 2,
+      "explanation": "When data are missing for reasons linked to the group or the outcome (for example, no home cuff), the patients with complete data may differ from the rest. Report missingness by group, think about why, and get help with methods like multiple imputation.",
+      "source": "[Analyzing your data](#/research/analysis)"
+    },
+    {
+      "id": "dq-source-fix",
+      "topic": "Data quality",
+      "stem": "During a final check of a chart-review dataset, a resident finds a systolic BP of 1420 mmHg. What should they do?",
+      "choices": [
+        "Change it to 142, the obvious value",
+        "Delete the row",
+        "Replace it with the mean systolic BP",
+        "Leave it in, since one value won't change the results",
+        "Check the source chart, enter the correct value, and log the change"
+      ],
+      "answer": 4,
+      "explanation": "Errors are fixed from the source record, never by guessing, and every fix is logged (ID, field, old value, new value, reason). Imputing or deleting hides the problem.",
+      "source": "[Finishing data collection and locking your dataset](#/research/data-quality)"
+    },
+    {
+      "id": "dq-lock",
+      "topic": "Data quality",
+      "stem": "A resident has finished cleaning their data. Which step best 'locks' the dataset?",
+      "choices": [
+        "Saving a date-stamped, read-only final copy with its codebook, and analyzing a working copy",
+        "Emailing the spreadsheet to their mentor",
+        "Deleting the raw export to avoid confusion",
+        "Renaming the working file 'final'",
+        "Converting the file to PDF"
+      ],
+      "answer": 0,
+      "explanation": "A locked dataset is a date-stamped, read-only copy kept with its frozen codebook. Analysis happens on a working copy. Keep the raw export untouched too.",
+      "source": "[Finishing data collection and locking your dataset](#/research/data-quality)"
+    },
+    {
+      "id": "dq-deviation",
+      "topic": "Data quality",
+      "stem": "Halfway through collection, a resident narrows the date range because charts before a system upgrade are incomplete. What should they do?",
+      "choices": [
+        "Nothing; small changes don't need recording",
+        "Record the change, date and reason in a deviation log, check whether the IRB needs to know, and report it in the poster",
+        "Keep collecting the old date range anyway",
+        "Restart the project",
+        "Mention it only if a reviewer asks"
+      ],
+      "answer": 1,
+      "explanation": "Plans change. Log what changed, when and why, check whether the change needs IRB review, and report it openly when you present.",
+      "source": "[Finishing data collection and locking your dataset](#/research/data-quality)"
+    },
+    {
+      "id": "reg-or-common",
+      "topic": "Regression",
+      "stem": "In a study where 50% of patients reached BP control, the adjusted odds ratio for using home BP cuffs is 3.0. Which statement is most accurate?",
+      "choices": [
+        "Patients with cuffs were three times as likely to reach control",
+        "The relative risk is also 3.0",
+        "Because the outcome is common, the relative risk is smaller than 3.0",
+        "The result is not significant",
+        "Home cuffs caused better control"
+      ],
+      "answer": 2,
+      "explanation": "When the outcome is common, the odds ratio exaggerates the relative risk. 'Three times as likely' would overstate the effect. And an observational model can't show causation.",
+      "source": "[Regression basics](#/research/regression)"
+    },
+    {
+      "id": "reg-epv",
+      "topic": "Regression",
+      "stem": "A resident plans a logistic regression with 12 predictors. Of 500 patients, 45 had the outcome. What's the main concern?",
+      "choices": [
+        "Too few events per variable, so the model may fit noise",
+        "The sample is too large",
+        "Logistic regression can't use 12 predictors",
+        "The outcome should be continuous",
+        "None; 500 is plenty"
+      ],
+      "answer": 0,
+      "explanation": "Events per variable is based on the smaller outcome group: 45 events ÷ 12 predictors is under 4, well below the rule of thumb of about 10. Cut to about 4 predictors chosen in advance.",
+      "source": "[Regression basics](#/research/regression)"
+    },
+    {
+      "id": "reg-linear",
+      "topic": "Regression",
+      "stem": "A linear regression of A1c reports β = -0.5 (95% CI -0.8 to -0.2) for enrollment in a pharmacist-led program. What does this mean?",
+      "choices": [
+        "Enrolled patients had half the A1c",
+        "Enrolled patients had 0.5 times the odds of high A1c",
+        "The result isn't significant",
+        "Enrolled patients had an A1c about 0.5 points lower on average, holding other variables constant",
+        "A1c rose by 0.5 with enrollment"
+      ],
+      "answer": 3,
+      "explanation": "In linear regression the coefficient is the change in the outcome per unit change in the predictor. The CI excludes 0, so it's significant at 0.05.",
+      "source": "[Regression basics](#/research/regression)"
+    },
+    {
+      "id": "mentor-narrow",
+      "topic": "Mentoring",
+      "stem": "Your PGY-1 mentee proposes a project to \"improve all preventive care in the county.\" What's the best response?",
+      "choices": [
+        "Approve it; ambition keeps residents motivated",
+        "Replace it with a project you've been wanting to do",
+        "Tell them to choose a completely different topic",
+        "Help them narrow it to one PICO question with one primary outcome and a data source they can reach",
+        "Send them to the IRB before refining the question"
+      ],
+      "answer": 3,
+      "explanation": "Big questions stall. Keep the mentee's idea (ownership matters) but narrow it with PICO and test feasibility with FINER: one outcome, one population, a data source they can actually get.",
+      "source": "[Mentoring a PGY-1 on their project](#/research/mentoring)"
+    },
+    {
+      "id": "mentor-review",
+      "topic": "Mentoring",
+      "stem": "Your mentee's project design and research plan is due to the Director of Research on December 1. When is the best time to review it?",
+      "choices": [
+        "Throughout November, with at least one full draft well before the deadline",
+        "The day before it's due",
+        "After they submit it",
+        "Only if they ask you to",
+        "In January, before the handoff"
+      ],
+      "answer": 0,
+      "explanation": "Review drafts early enough for changes. A plan returned on November 30 can't be fixed in time.",
+      "source": "[Mentoring a PGY-1 on their project](#/research/mentoring)"
+    },
+    {
+      "id": "mentor-escalate",
+      "topic": "Mentoring",
+      "stem": "Your mentee, on a heavy inpatient block, has missed two meetings and tells you they're exhausted and falling behind on everything. What should you do?",
+      "choices": [
+        "Cancel meetings until the block ends without telling anyone",
+        "Finish their research plan for them",
+        "Report them for missing meetings",
+        "Tell them the project is optional this year",
+        "Check in privately, then involve the program director and the Director of Research so support and a realistic timeline are in place"
+      ],
+      "answer": 4,
+      "explanation": "Wellbeing concerns go beyond the project. Tell the program director so support can be offered, and the Director of Research so milestones can be adjusted or protected.",
+      "source": "[Mentoring a PGY-1 on their project](#/research/mentoring)"
+    },
+    {
+      "id": "venue-qi",
+      "topic": "Dissemination",
+      "stem": "A resident's PDSA project raised clinic depression screening rates. Which plan fits best?",
+      "choices": [
+        "Write it up with CONSORT for a journal that publishes randomized trials",
+        "Write it up with SQUIRE and aim for a QI-friendly venue, such as STFM's practice improvement conference",
+        "Write it up with PRISMA for a systematic review journal",
+        "Submit it to a basic science meeting",
+        "Submit it to any journal that sends an invitation"
+      ],
+      "answer": 1,
+      "explanation": "A QI project uses the SQUIRE guideline and fits meetings and journals that publish practice improvement work.",
+      "source": "[Choosing a journal or meeting](#/research/venues)"
+    },
+    {
+      "id": "venue-predatory",
+      "topic": "Dissemination",
+      "stem": "Which feature most suggests a journal is predatory?",
+      "choices": [
+        "It's indexed in MEDLINE",
+        "It has a clear, published peer review policy",
+        "An unsolicited email promises acceptance within days, with a fee and a short deadline",
+        "Its editorial board lists academics with verifiable affiliations",
+        "It requires a reporting guideline checklist"
+      ],
+      "answer": 2,
+      "explanation": "Unsolicited invitations, very fast review and pressure to pay are classic warning signs. Check MEDLINE indexing, DOAJ and COPE, and ask the Director of Research.",
+      "source": "[Choosing a journal or meeting](#/research/venues)"
+    },
+    {
+      "id": "venue-fee",
+      "topic": "Dissemination",
+      "stem": "Your target journal charges an open access fee you didn't expect. What's the best step?",
+      "choices": [
+        "Submit anyway and decide about payment later",
+        "Pay it immediately with a personal card",
+        "Assume all good journals charge large fees",
+        "Choose the journal with the highest fee, since it must be better",
+        "Check the fee and any waivers before submitting, and ask the Director of Research before paying"
+      ],
+      "answer": 4,
+      "explanation": "Fees range from none to several thousand dollars, and many society journals charge little. Find out before you submit and ask before you pay.",
+      "source": "[Choosing a journal or meeting](#/research/venues)"
+    },
+    {
+      "id": "ms-strobe",
+      "topic": "Manuscript",
+      "stem": "A resident is writing up a retrospective chart review of hepatitis C screening rates. Which reporting guideline should they follow?",
+      "choices": [
+        "STROBE",
+        "CONSORT",
+        "CARE",
+        "PRISMA",
+        "SQUIRE"
+      ],
+      "answer": 0,
+      "explanation": "A chart review is an observational study, so STROBE applies. Fill in its checklist as you write.",
+      "source": "[Writing the manuscript](#/research/manuscript)"
+    },
+    {
+      "id": "ms-authorship",
+      "topic": "Manuscript",
+      "stem": "A medical student abstracted 40 charts for your study but hasn't drafted, revised or approved the manuscript. How should they be credited?",
+      "choices": [
+        "As a coauthor, because data collection is enough",
+        "As first author",
+        "Not at all",
+        "In the Acknowledgments with their permission, unless they go on to revise the draft and meet all four ICMJE criteria",
+        "As corresponding author"
+      ],
+      "answer": 3,
+      "explanation": "ICMJE authorship needs all four criteria. Contributors who don't meet them are acknowledged, with permission. Offering the chance to revise critically can let them qualify.",
+      "source": "[Writing the manuscript](#/research/manuscript)"
+    },
+    {
+      "id": "ms-discussion",
+      "topic": "Manuscript",
+      "stem": "Where should the main finding appear in the Discussion?",
+      "choices": [
+        "Only in the last paragraph",
+        "Only in the Introduction",
+        "In the first sentence of the Discussion",
+        "Only in the Results",
+        "Nowhere; readers should draw their own conclusions"
+      ],
+      "answer": 2,
+      "explanation": "Open the Discussion with the main finding in one sentence, then compare with other work, give strengths and limitations, and say what it means for practice.",
+      "source": "[Writing the manuscript](#/research/manuscript)"
+    },
+    {
+      "id": "pr-disagree",
+      "topic": "Peer review",
+      "stem": "A reviewer asks for a subgroup analysis, but only 14 patients are in the subgroup. What's the best response?",
+      "choices": [
+        "Do the analysis and report it as definitive",
+        "Ignore the comment",
+        "Withdraw the paper",
+        "Complain to the editor about the reviewer",
+        "Explain politely why a subgroup that small would be unreliable, and add it as a limitation with the page number"
+      ],
+      "answer": 4,
+      "explanation": "Disagree politely and with reasons, and show what you changed. Adding the issue as a limitation often satisfies the reviewer.",
+      "source": "[Peer review and answering reviewers](#/research/peer-review)"
+    },
+    {
+      "id": "pr-resubmit",
+      "topic": "Peer review",
+      "stem": "A journal rejects your paper. One reviewer noted that the inclusion criteria were unclear. What's the best next step?",
+      "choices": [
+        "Resubmit to the same journal unchanged",
+        "Clarify the inclusion criteria, reformat for the next journal and submit there",
+        "Submit to three journals at once",
+        "Appeal, arguing the criteria were clear",
+        "Wait a year before doing anything"
+      ],
+      "answer": 1,
+      "explanation": "Use valid points from the reviews before the next submission, reformat, and move quickly. Never submit to more than one journal at a time.",
+      "source": "[Peer review and answering reviewers](#/research/peer-review)"
+    },
+    {
+      "id": "pr-conflict",
+      "topic": "Peer review",
+      "stem": "A journal invites you to review a manuscript. You see that a close collaborator is an author. What should you do?",
+      "choices": [
+        "Review it, and be generous",
+        "Review it but don't tell the editor",
+        "Ask your collaborator what they'd like you to say",
+        "Declare the conflict to the editor and decline",
+        "Forward it to a colleague to review instead"
+      ],
+      "answer": 3,
+      "explanation": "Reviewers must declare conflicts and usually decline. Manuscripts are confidential, so never pass them on.",
+      "source": "[Peer review and answering reviewers](#/research/peer-review)"
+    },
+    {
+      "id": "rev-numbers",
+      "topic": "Revising",
+      "stem": "Your abstract reports 63 of 180 patients (35%), but your results section and Table 1 say 186 patients. What should you do?",
+      "choices": [
+        "Recheck the analysis output and correct the denominator and percentage everywhere",
+        "Change the table to match the abstract",
+        "Leave it; small differences don't matter",
+        "Remove the numbers from the abstract",
+        "Round both to 'about 200'"
+      ],
+      "answer": 0,
+      "explanation": "Numbers must match across abstract, text, tables and figures, and they must match the analysis. Go back to the source.",
+      "source": "[Finishing your poster or manuscript](#/research/revising)"
+    },
+    {
+      "id": "rev-signoff",
+      "topic": "Revising",
+      "stem": "Your submission deadline is tomorrow, and one coauthor hasn't replied to the final draft. What's the right step?",
+      "choices": [
+        "Submit anyway; silence means yes",
+        "Contact them directly, and don't submit until they approve, adjusting the timeline if needed",
+        "Remove them from the author list",
+        "Forge their approval",
+        "Submit under your name only"
+      ],
+      "answer": 1,
+      "explanation": "Every author must approve the final version. Set clear deadlines early so this doesn't happen.",
+      "source": "[Finishing your poster or manuscript](#/research/revising)"
+    },
+    {
+      "id": "rev-cover",
+      "topic": "Revising",
+      "stem": "What belongs in a cover letter to a journal editor?",
+      "choices": [
+        "Your full CV",
+        "A copy of the abstract and nothing else",
+        "Why the journal's readers will care, the main finding, and required statements such as that it isn't under review elsewhere",
+        "A list of the reviewers you don't like",
+        "A request for fast acceptance"
+      ],
+      "answer": 2,
+      "explanation": "Keep it to one page: title and type, why it suits the journal, the main finding, and the required statements.",
+      "source": "[Finishing your poster or manuscript](#/research/revising)"
     }
   ]
 }

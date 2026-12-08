@@ -1,7 +1,6 @@
 # AI in the clinic: what it can and can't do
 
-**Track:** AI
-
+**Track:** AI  ·  **PGY-1**
 AI tools are already in clinics: scribes, inbox drafts, summaries. This session explains how they work, where they help, where they fail, and the rules that protect patients and you.
 
 ## What you'll be able to do

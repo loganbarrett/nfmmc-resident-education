@@ -1,7 +1,6 @@
 # Finding evidence fast, with and without AI
 
-**Track:** Research · AI
-
+**Track:** Research · AI  ·  **PGY-1**
 Before you study something, find out what's already known. This session teaches a search workflow that uses PubMed and AI tools together, and the habit that keeps you from citing papers that don't exist.
 
 ## What you'll be able to do

@@ -1,7 +1,6 @@
 # The job market for family physicians
 
-**Track:** Career
-
+**Track:** Career  ·  **PGY-3**
 Family physicians are in demand almost everywhere. The hard part is knowing what you want and starting early enough. This session helps you with both.
 
 ## What you'll be able to do

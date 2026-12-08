@@ -51,6 +51,35 @@
     return { n, of: section.pages.length };
   }
 
+  // ── PGY tracks: a series slot may have `versions` {"1":{...},"2":{...},"3":{...}},
+  // one per residency year; the reader's year (saved in this browser) picks which
+  // version the schedule, nav and home page show. Shared slots have no versions.
+  const YEARS = ['1', '2', '3'];
+  const myYear = () => store.get('pgy', '');
+  function applyYear() {
+    const y = myYear() || '1';
+    site.sections.forEach(s => {
+      if (!s.slots) s.slots = s.pages;
+      if (!s.slots.some(sl => sl.versions)) return;
+      s.pages = s.slots.map(sl => sl.versions ? { ...sl, ...sl.versions[y], year: y } : sl);
+    });
+  }
+  // Any version of any slot, by its id (for links to another year's session).
+  function findVersion(s, id) {
+    for (const sl of (s.slots || [])) for (const y of Object.keys(sl.versions || {}))
+      if (sl.versions[y].id === id) return { ...sl, ...sl.versions[y], year: y };
+    return null;
+  }
+  function yearPicker() {
+    const y = myYear();
+    return `<div class="year-pick" role="group" aria-label="Your residency year"><span>Your year:</span>${YEARS.map(k =>
+      `<button type="button" class="yr${y === k ? ' on' : ''}" data-year="${k}" aria-pressed="${y === k}">PGY-${k}</button>`).join('')}
+      ${y ? '' : '<small class="muted">Choose yours to see your sessions. LECOM students: PGY-1.</small>'}</div>`;
+  }
+  function wireYearPicker() {
+    main.querySelectorAll('.year-pick .yr').forEach(b => b.onclick = () => { store.set('pgy', b.dataset.year); applyYear(); route(); });
+  }
+
   // ── Dated sessions (the biweekly series)
   const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const shortDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
@@ -58,7 +87,7 @@
   // A session opens on its date and is due the day before the next one (the last: 13 days later).
   const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   function dueDate(s, pg) {
-    const dated = s.pages.filter(p => p.date), i = dated.indexOf(pg);
+    const dated = s.pages.filter(p => p.date), i = dated.findIndex(p => p.date === pg.date);
     return dated[i + 1] ? addDays(dated[i + 1].date, -1) : addDays(pg.date, 13);
   }
   function openSession(s) { const t = todayISO(); return s.pages.find(p => p.date && p.date <= t && t <= dueDate(s, p)) || null; }
@@ -115,10 +144,11 @@
           <a class="btn ghost" href="#/research/start">Plan your scholarly project</a>
         </div>
       </section>
+      ${site.sections.some(s => (s.slots || []).some(sl => sl.versions)) ? yearPicker() : ''}
       ${site.sections.filter(s => s.pages.some(p => p.date)).map(s => {
         const op = openSession(s), nx = nextSession(s);
         return (op ? `<a class="next-up" href="#/${s.id}/${op.id}">
-          <span class="next-label">Open now · ${esc(s.title)}</span>
+          <span class="next-label">Open now · ${esc(s.title)}${op.year ? ` · PGY-${op.year}` : ''}</span>
           <strong>${op.n ? `${op.n}. ` : ''}${esc(op.title)}</strong>
           <span>Complete by ${longDate(dueDate(s, op))}${op.minutes ? ` · about ${op.minutes} minutes` : ''}</span>
           <span class="next-cta">Start this session →</span></a>` : '') +
@@ -136,6 +166,7 @@
       }).join('')}</div>
       <section class="upcoming" id="upcoming"></section>`;
     upcoming($('#upcoming'), 3);
+    wireYearPicker();
   }
 
   async function section(s) {
@@ -143,15 +174,18 @@
     const read = store.get('read', {});
     if (s.pages.some(p => p.date)) {
       const intro = s.intro ? Markdown.render(await fetchText(s.intro)) : `<h1>${esc(s.title)}</h1><p class="lede">${esc(s.blurb)}</p>`;
+      const tracked = (s.slots || []).some(sl => sl.versions);
       main.innerHTML = `<p class="crumbs"><a href="#/">Home</a></p><div class="prose">${intro}</div>
+        ${tracked ? yearPicker() : ''}
         <div class="series-tools"><button class="btn ghost" id="ics">Add all sessions to my calendar</button>
           <span class="muted">${esc(s.day ? s.day + 's' : '')}${s.time ? ', ' + esc(s.time) : ''}${s.day || s.time ? ', every other week' : ''}</span></div>
         <div class="table-wrap"><table class="sessions"><thead><tr><th>#</th><th>Opens</th><th>Due</th><th>Session</th><th>Track</th><th></th></tr></thead><tbody>
         ${s.pages.map(pg => { const st = sessionStatus(s, pg); return `<tr class="st-${st}"><td>${pg.n || ''}</td><td>${pg.date ? shortDate(pg.date) : ''}</td><td>${pg.date ? shortDate(dueDate(s, pg)) : ''}</td>
-          <td><a href="#/${s.id}/${pg.id}">${esc(pg.title)}</a></td><td><small>${esc(pg.track || '')}</small></td>
+          <td><a href="#/${s.id}/${pg.id}">${esc(pg.title)}</a>${tracked && !pg.versions ? ' <small class="muted">(all years)</small>' : ''}</td><td><small>${esc(pg.track || '')}</small></td>
           <td>${st ? `<span class="badge b-${st}">${STATUS_LABEL[st]}</span>` : ''}${read[`${s.id}/${pg.id}`] ? ' <span class="done">✓</span>' : ''}</td></tr>`; }).join('')}
         </tbody></table></div>`;
       $('#ics').onclick = () => downloadIcs(s);
+      wireYearPicker();
       return;
     }
     main.innerHTML = `<p class="crumbs"><a href="#/">Home</a></p>
@@ -180,8 +214,9 @@
         .replace(/^(#{2,3}) /gm, '#$1 ');             // one level down inside the session
       md = md.replace('{{lesson}}', lesson);
     }
-    const i = s.pages.indexOf(pg);
-    const prev = s.pages[i - 1], next = s.pages[i + 1];
+    const list = pg.year && pg.year !== (myYear() || '1') ? s.slots.map(sl => sl.versions ? { ...sl, ...sl.versions[pg.year] } : sl) : s.pages;
+    const i = list.findIndex(p => p.id === pg.id);
+    const prev = list[i - 1], next = list[i + 1];
     const key = `${s.id}/${pg.id}`;
     const read = store.get('read', {});
     main.innerHTML = `<p class="crumbs"><a href="#/">Home</a> › <a href="#/${s.id}">${esc(s.title)}</a></p>
@@ -199,6 +234,10 @@
       const meta = document.createElement('p');
       meta.className = 'session-meta';
       meta.innerHTML = `${pg.n ? `Session ${pg.n} · ` : ''}Opens ${longDate(pg.date)} · complete by ${longDate(dueDate(s, pg))}${pg.minutes ? ` · about ${pg.minutes} minutes` : ''} <span class="badge b-${st}">${STATUS_LABEL[st]}</span>`;
+      if (pg.versions) {
+        meta.innerHTML += `<span class="yr-tabs">${YEARS.filter(k => pg.versions[k]).map(k => k === pg.year
+          ? `<strong class="yr on">PGY-${k}</strong>` : `<a class="yr" href="#/${s.id}/${pg.versions[k].id}">PGY-${k}</a>`).join('')}</span>`;
+      } else if ((s.slots || []).some(sl => sl.versions)) meta.innerHTML += ' <small class="muted">· for all years</small>';
       const h1 = main.querySelector('.prose h1');
       if (h1) h1.after(meta);
     }
@@ -338,7 +377,8 @@
     if (index) return index;
     const items = [];
     for (const s of site.sections) {
-      for (const pg of s.pages) {
+      const all = (s.slots || s.pages).flatMap(sl => sl.versions ? Object.values(sl.versions).map(v => ({ ...sl, ...v })) : [sl]);
+      for (const pg of all) {
         try { items.push({ href: `#/${s.id}/${pg.id}`, title: pg.title, where: s.title, text: (await fetchText(pg.file)).replace(/[#>*`|_\[\]()-]/g, ' ') }); } catch { /* skip */ }
       }
       if (s.quiz) {
@@ -381,7 +421,7 @@
         else if (!parts[1]) await section(s);
         else if (parts[1] === 'quiz' && s.quiz) await quiz(s);
         else {
-          const pg = s.pages.find(p => p.id === parts[1]);
+          const pg = s.pages.find(p => p.id === parts[1]) || findVersion(s, parts[1]);
           if (pg) await page(s, pg); else section(s);
         }
       }
@@ -397,6 +437,7 @@
   async function boot() {
     try { site = await fetchJSON('site.json'); }
     catch (e) { main.innerHTML = `<h1>The site could not load</h1><p>${esc(e.message)}. If you opened index.html straight from disk, serve the folder instead (see README).</p>`; return; }
+    applyYear();
     setupPortalLink();
     let t;
     $('#q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { location.hash = '#/search?q=' + encodeURIComponent(e.target.value); }, 250); });

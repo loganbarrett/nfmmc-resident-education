@@ -1,7 +1,6 @@
 # Using AI for writing and research, responsibly
 
-**Track:** AI · Research
-
+**Track:** AI · Research  ·  **PGY-1**
 AI can make you a faster, clearer writer, or put errors under your name. This session covers what journals allow, how to use AI as an editor, and what never to hand over.
 
 ## What you'll be able to do
